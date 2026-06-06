@@ -1,8 +1,8 @@
 <template>
   <div class="flex items-center gap-3">
-    <!-- Album Art -->
+    <!-- Dynamic Album Art -->
     <div class="w-8 h-8 rounded-md bg-gray-700 overflow-hidden flex-shrink-0">
-      <img :src="currentSong.cover" class="w-full h-full object-cover" @error="handleImageError" />
+      <img :src="coverUrl" class="w-full h-full object-cover" />
     </div>
 
     <!-- Controls & Info -->
@@ -25,18 +25,61 @@
 </template>
 
 <script setup>
+import * as mm from 'music-metadata-browser';
+
 const isPlaying = ref(false)
 const audioPlayer = ref(null)
 const progress = ref(0)
 const currentIndex = ref(0)
+const coverUrl = ref('/default-cover.png')
+const playlist = ref([])
 
-// Playlist
-const playlist = [
-  { title: 'Sign Me Up', url: '/music/post-malone/sign-me-up.mp3', cover: '/music/post-malone/cover.jpg' },
-  { title: 'Lemon Tree', url: '/music/post-malone/lemon-tree.mp3', cover: '/music/post-malone/cover.jpg' }
-]
+// Load all music files from the public/music folder
+const loadPlaylist = async () => {
+  try {
+    const response = await fetch('/api/music')
+    const files = await response.json()
+    playlist.value = files.map(file => ({
+      title: file.replace(/^.*\//, '').replace(/\.[^.]+$/, ''),
+      url: file
+    }))
+  } catch (err) {
+    console.error('Failed to load playlist:', err)
+    playlist.value = []
+  }
+}
 
-const currentSong = computed(() => playlist[currentIndex.value])
+const currentSong = computed(() => playlist.value[currentIndex.value] || { title: '', url: '' })
+
+// Extract metadata when the song changes
+const loadMetadata = async () => {
+  if (!currentSong.value.url) return
+  
+  try {
+    const response = await fetch(currentSong.value.url)
+    const blob = await response.blob()
+    const metadata = await mm.parseBlob(blob)
+
+    if (metadata.common.picture && metadata.common.picture.length > 0) {
+      const pic = metadata.common.picture[0]
+      const blob = new Blob([new Uint8Array(pic.data)], { type: pic.format })
+      coverUrl.value = URL.createObjectURL(blob)
+    } else {
+      coverUrl.value = '/default-cover.png'
+    }
+  } catch (err) {
+    coverUrl.value = '/default-cover.png'
+  }
+}
+
+// Initialize
+onMounted(async () => {
+  await loadPlaylist()
+  loadMetadata()
+})
+
+// Watch for song changes
+watch(() => currentIndex.value, loadMetadata)
 
 const togglePlay = () => {
   isPlaying.value ? audioPlayer.value.pause() : audioPlayer.value.play()
@@ -44,12 +87,12 @@ const togglePlay = () => {
 }
 
 const nextSong = () => {
-  currentIndex.value = (currentIndex.value + 1) % playlist.length
+  currentIndex.value = (currentIndex.value + 1) % playlist.value.length
   playAfterSwitch()
 }
 
 const prevSong = () => {
-  currentIndex.value = (currentIndex.value - 1 + playlist.length) % playlist.length
+  currentIndex.value = (currentIndex.value - 1 + playlist.value.length) % playlist.value.length
   playAfterSwitch()
 }
 
@@ -60,13 +103,13 @@ const playAfterSwitch = async () => {
 }
 
 const updateProgress = () => {
-  progress.value = (audioPlayer.value.currentTime / audioPlayer.value.duration) * 100
+  if (audioPlayer.value) {
+    progress.value = (audioPlayer.value.currentTime / audioPlayer.value.duration) * 100
+  }
 }
 
 const seek = (e) => {
   const bar = e.currentTarget
   audioPlayer.value.currentTime = (e.offsetX / bar.clientWidth) * audioPlayer.value.duration
 }
-
-const handleImageError = (e) => (e.target.src = '/default-cover.png')
 </script>
