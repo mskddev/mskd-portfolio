@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center gap-3">
+  <div class="flex items-center gap-4 min-w-[400px]">
     <!-- Dynamic Album Art -->
     <div class="w-12 h-12 rounded-md bg-gray-700 overflow-hidden flex-shrink-0">
       <img v-if="coverUrl" :src="coverUrl" class="w-full h-full object-cover" ref="coverImage" @load="extractColor" />
@@ -8,18 +8,19 @@
     <!-- Song Info & Progress -->
     <div class="flex flex-col gap-1 flex-1 min-w-0">
       <!-- Title -->
-      <div class="text-xs font-semibold text-white overflow-hidden relative h-4">
+      <div class="text-xs font-semibold text-white overflow-hidden relative h-4 w-full">
         <div 
-          class="whitespace-nowrap absolute"
+          class="whitespace-nowrap"
           :class="{ 'animate-scroll': isLongTitle }"
+          :style="isLongTitle ? { paddingRight: '2rem' } : {}"
         >
-          {{ songTitle }}
+          {{ songTitle }}<span v-if="isLongTitle" class="mx-8">{{ songTitle }}</span>
         </div>
       </div>
       <!-- Artist -->
       <div class="text-[10px] text-gray-400 truncate">{{ songArtist }}</div>
       <!-- Progress Bar -->
-      <div class="h-1 w-full bg-gray-700 rounded-full cursor-pointer" @click="seek">
+      <div class="h-1.5 w-full bg-gray-700 rounded-full cursor-pointer mt-0.5" @click="seek">
         <div 
           class="h-full rounded-full transition-all duration-100" 
           :style="{ width: progress + '%', backgroundColor: accentColor }"
@@ -28,17 +29,25 @@
     </div>
 
     <!-- Controls -->
-    <div class="flex gap-1 text-white items-center">
-      <button @click="prevSong" class="hover:text-purple-400 transition"><Icon name="ph:skip-back-fill" class="w-4 h-4" /></button>
-      <button @click="togglePlay" class="hover:text-purple-400 transition"><Icon :name="isPlaying ? 'ph:pause-fill' : 'ph:play-fill'" class="w-5 h-5" /></button>
-      <button @click="nextSong" class="hover:text-purple-400 transition"><Icon name="ph:skip-forward-fill" class="w-4 h-4" /></button>
+    <div class="flex gap-2 text-white items-center">
+      <button @click="prevSong" class="transition" :style="{ color: accentColor }">
+        <Icon name="ph:skip-back-fill" class="w-5 h-5" />
+      </button>
+      <button @click="togglePlay" class="transition" :style="{ color: accentColor }">
+        <Icon :name="isPlaying ? 'ph:pause-fill' : 'ph:play-fill'" class="w-6 h-6" />
+      </button>
+      <button @click="nextSong" class="transition" :style="{ color: accentColor }">
+        <Icon name="ph:skip-forward-fill" class="w-5 h-5" />
+      </button>
       
       <!-- Volume Control -->
-      <div class="relative" @mouseenter="showVolume = true" @mouseleave="showVolume = false">
-        <button class="hover:text-purple-400 transition"><Icon name="ph:speaker-high-fill" class="w-4 h-4" /></button>
+      <div class="relative ml-1" @mouseenter="showVolume = true" @mouseleave="showVolume = false">
+        <button class="transition" :style="{ color: accentColor }">
+          <Icon name="ph:speaker-high-fill" class="w-5 h-5" />
+        </button>
         <div 
           v-show="showVolume"
-          class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-gray-800 rounded-lg p-3 shadow-lg"
+          class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-gray-800 rounded-lg p-3 shadow-lg z-50"
         >
           <input 
             type="range" 
@@ -46,9 +55,10 @@
             max="100" 
             v-model="volume"
             @input="updateVolume"
-            class="h-20 accent-purple-500 cursor-pointer"
+            class="h-20 cursor-pointer"
             orient="vertical"
             style="writing-mode: vertical-lr; direction: rtl;"
+            :style="{ accentColor: accentColor }"
           />
         </div>
       </div>
@@ -61,11 +71,11 @@
 <style scoped>
 @keyframes scroll {
   0% { transform: translateX(0); }
-  100% { transform: translateX(-100%); }
+  100% { transform: translateX(-50%); }
 }
 
 .animate-scroll {
-  animation: scroll 15s linear infinite;
+  animation: scroll 12s linear infinite;
 }
 </style>
 
