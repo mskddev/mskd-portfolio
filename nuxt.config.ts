@@ -4,5 +4,15 @@ export default defineNuxtConfig({
   modules: ['@nuxtjs/tailwindcss', '@nuxtjs/color-mode', '@nuxt/icon'],
   colorMode: { classSuffix: '' },
   css: ['./assets/main.css'],
-  devtools: { enabled: true }
+  devtools: { enabled: true },
+  vite: {
+    define: {
+      'global': 'globalThis',
+    },
+    resolve: {
+      alias: {
+        'buffer': 'buffer',
+      }
+    }
+  }
 })
