@@ -1,5 +1,4 @@
 <template>
-  <AppNavbar />
   <div class="relative min-h-screen bg-white text-gray-900 overflow-hidden">
 
 
