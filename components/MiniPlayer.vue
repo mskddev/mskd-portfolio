@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center gap-3 w-[300px] md:w-[340px]">
+  <div class="flex items-center gap-2.5 w-[260px] md:w-[300px]">
     <!-- Dynamic Album Art with Glow -->
     <div class="relative flex-shrink-0">
       <div 
@@ -8,7 +8,7 @@
         :class="isPlaying ? 'opacity-100' : 'opacity-0'"
         :style="{ backgroundColor: accentColor }"
       ></div>
-      <div class="relative w-14 h-14 md:w-16 md:h-16 rounded-lg bg-gray-700 overflow-hidden">
+      <div class="relative w-12 h-12 md:w-14 md:h-14 rounded-lg bg-gray-700 overflow-hidden">
         <img v-if="coverUrl" :src="coverUrl" class="w-full h-full object-cover" ref="coverImage" @load="extractColor" />
       </div>
     </div>
@@ -30,59 +30,17 @@
             </div>
           </div>
           <!-- Artist -->
-          <div class="text-[10px] md:text-xs text-gray-400 truncate leading-tight">{{ songArtist }}</div>
+          <div class="text-[9px] md:text-[10px] text-gray-400 truncate leading-tight">{{ songArtist }}</div>
         </div>
         
         <!-- Controls -->
-        <div class="flex gap-1 items-center flex-shrink-0">
+        <div class="flex gap-0.5 items-center flex-shrink-0">
           <button @click="togglePlay" class="transition hover:opacity-80" :style="{ color: accentColor }">
-            <Icon :name="isPlaying ? 'ic:round-pause' : 'ic:round-play-arrow'" class="w-6 h-6 md:w-7 md:h-7" />
+            <Icon :name="isPlaying ? 'ic:round-pause' : 'ic:round-play-arrow'" class="w-5 h-5 md:w-6 md:h-6" />
           </button>
           <button @click="nextSong" class="transition hover:opacity-80" :style="{ color: accentColor }">
-            <Icon name="ic:round-skip-next" class="w-5 h-5 md:w-6 md:h-6" />
+            <Icon name="ic:round-skip-next" class="w-4 h-4 md:w-5 md:h-5" />
           </button>
-          
-          <!-- Volume Control -->
-          <div class="relative">
-            <!-- Mobile: Click to toggle mute -->
-            <button 
-              class="md:hidden transition hover:opacity-80" 
-              :style="{ color: accentColor }"
-              @click="toggleMute"
-            >
-              <Icon :name="isMuted ? 'ic:round-volume-off' : 'ic:round-volume-up'" class="w-5 h-5" />
-            </button>
-            
-            <!-- Desktop: Hover for slider -->
-            <div class="hidden md:block">
-              <button 
-                class="transition hover:opacity-80" 
-                :style="{ color: accentColor }"
-                @mouseenter="showVolumeDelayed"
-                @click="toggleMute"
-              >
-                <Icon :name="isMuted ? 'ic:round-volume-off' : 'ic:round-volume-up'" class="w-5 h-5 md:w-6 md:h-6" />
-              </button>
-              <div 
-                v-show="showVolume"
-                @mouseenter="keepVolumeOpen"
-                @mouseleave="hideVolumeDelayed"
-                class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 bg-gray-800 rounded-lg p-3 shadow-lg z-50"
-              >
-                <input 
-                  type="range" 
-                  min="0" 
-                  max="100" 
-                  v-model="volume"
-                  @input="updateVolume"
-                  class="h-24 cursor-pointer"
-                  orient="vertical"
-                  style="writing-mode: vertical-lr; direction: rtl;"
-                  :style="{ accentColor: accentColor }"
-                />
-              </div>
-            </div>
-          </div>
         </div>
       </div>
       
@@ -139,10 +97,6 @@ const currentIndex = ref(0)
 const coverUrl = ref(null)
 const coverImage = ref(null)
 const playlist = ref([])
-const volume = ref(70)
-const isMuted = ref(false)
-const showVolume = ref(false)
-const volumeTimer = ref(null)
 const songTitle = ref('Loading...')
 const songArtist = ref('')
 const accentColor = ref('#9333EA')
@@ -248,7 +202,10 @@ onMounted(async () => {
   await loadPlaylist()
   await nextTick()
   loadMetadata()
-  updateVolume()
+  // Set default volume
+  if (audioPlayer.value) {
+    audioPlayer.value.volume = 0.7
+  }
 })
 
 // Watch for song changes
@@ -271,42 +228,6 @@ const nextSong = () => {
     currentIndex.value = newIndex
   }
   playAfterSwitch()
-}
-
-const toggleMute = () => {
-  if (audioPlayer.value) {
-    isMuted.value = !isMuted.value
-    audioPlayer.value.muted = isMuted.value
-  }
-}
-
-const updateVolume = () => {
-  if (audioPlayer.value) {
-    audioPlayer.value.volume = volume.value / 100
-    if (isMuted.value && volume.value > 0) {
-      isMuted.value = false
-      audioPlayer.value.muted = false
-    }
-  }
-}
-
-const showVolumeDelayed = () => {
-  clearTimeout(volumeTimer.value)
-  volumeTimer.value = setTimeout(() => {
-    showVolume.value = true
-  }, 150)
-}
-
-const keepVolumeOpen = () => {
-  clearTimeout(volumeTimer.value)
-  showVolume.value = true
-}
-
-const hideVolumeDelayed = () => {
-  clearTimeout(volumeTimer.value)
-  volumeTimer.value = setTimeout(() => {
-    showVolume.value = false
-  }, 300)
 }
 
 const playAfterSwitch = async () => {
