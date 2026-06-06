@@ -1,37 +1,77 @@
 <template>
-  <div class="relative min-h-screen bg-white text-gray-900 overflow-hidden">
+  <div class="relative min-h-screen bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 p-6 overflow-hidden transition-colors duration-300 flex items-center justify-center">
 
+    <div id="blob-container" class="absolute inset-0 z-0">
+      <div class="blob absolute bg-purple-500/20 dark:bg-purple-600/20 w-96 h-96 rounded-full blur-[120px]"></div>
+      <div class="blob absolute bg-blue-500/20 dark:bg-blue-600/20 w-80 h-80 rounded-full blur-[100px] right-0 top-0"></div>
+    </div>
 
-    <!-- Content (Bento Grid) -->
-    <main class="relative z-10 container mx-auto px-6 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Hero Card -->
-        <div class="md:col-span-2 p-8 bg-white/30 backdrop-blur-lg rounded-3xl border border-white/50 shadow-xl">
-          <h1 class="text-5xl font-bold mb-4">Hey, I'm a Developer.</h1>
-          <p class="text-lg">Building things that solve problems, one line of code at a time.</p>
-        </div>
-
-        <!-- Tech Stack Card -->
-        <div class="p-8 bg-white/30 backdrop-blur-lg rounded-3xl border border-white/50 shadow-xl">
-          <h2 class="text-xl font-bold mb-4">Tech I use</h2>
-          <ul class="space-y-2">
-            <li>Vue / Nuxt</li>
-            <li>Tailwind CSS</li>
-            <li>Post Malone Fan</li>
-          </ul>
-        </div>
-      </div>
+    <main class="relative z-10 text-center max-w-3xl">
+      <h1 class="text-5xl md:text-7xl font-bold mb-6">
+        Hi, I'm a <br class="md:hidden" />
+        <span class="text-purple-600 dark:text-purple-400 inline-block min-h-[1em]">
+          {{ displayedText }}<span class="animate-pulse">|</span>
+        </span>
+      </h1>
+      <p class="text-neutral-600 dark:text-neutral-400 text-lg md:text-xl px-4">
+        Building sleek, modern interfaces with a focus on experience, performance, and clean design.
+      </p>
     </main>
   </div>
 </template>
 
+<script setup>
+import { gsap } from 'gsap';
+
+const roles = ['Frontend Developer', 'UI Designer', 'Problem Solver'];
+const displayedText = ref('');
+let roleIndex = 0;
+
+const typeRole = async () => {
+  while (true) {
+    const currentRole = roles[roleIndex];
+
+    // Type in
+    for (let i = 0; i <= currentRole.length; i++) {
+      displayedText.value = currentRole.slice(0, i);
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 2000)); // Pause at end
+
+    // Type out
+    for (let i = currentRole.length; i >= 0; i--) {
+      displayedText.value = currentRole.slice(0, i);
+      await new Promise(resolve => setTimeout(resolve, 50));
+    }
+
+    roleIndex = (roleIndex + 1) % roles.length;
+  }
+};
+
+onMounted(() => {
+  typeRole();
+
+  gsap.to(".blob", {
+    x: "random(-100, 100)",
+    y: "random(-100, 100)",
+    duration: 10,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut"
+  });
+});
+</script>
+
 <style>
-@keyframes blob {
-  0%, 100% { transform: translate(0px, 0px) scale(1); }
-  33% { transform: translate(30px, -50px) scale(1.1); }
-  66% { transform: translate(-20px, 20px) scale(0.9); }
+.blob {
+  will-change: transform;
 }
-.animate-blob { animation: blob 7s infinite; }
-.animation-delay-2000 { animation-delay: 2s; }
-.animation-delay-4000 { animation-delay: 4s; }
+.animate-pulse {
+  animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
 </style>
