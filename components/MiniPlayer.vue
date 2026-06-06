@@ -20,7 +20,7 @@
         <!-- Title & Artist -->
         <div class="flex flex-col gap-0.5 flex-1 min-w-0">
           <!-- Title -->
-          <div class="text-xs md:text-sm font-semibold text-white overflow-hidden relative h-4 md:h-5">
+          <div class="text-xs md:text-sm font-semibold text-gray-900 dark:text-white overflow-hidden relative h-4 md:h-5">
             <div 
               class="whitespace-nowrap absolute left-0"
               :class="{ 'animate-scroll': isLongTitle }"
@@ -30,7 +30,12 @@
             </div>
           </div>
           <!-- Artist -->
-          <div class="text-[9px] md:text-[10px] text-gray-400 truncate leading-tight">{{ songArtist }}</div>
+          <div 
+            class="text-[9px] md:text-[10px] truncate leading-tight transition-colors duration-300"
+            :style="{ color: accentColor }"
+          >
+            {{ songArtist }}
+          </div>
         </div>
         
         <!-- Controls -->
@@ -45,7 +50,7 @@
       </div>
       
       <!-- Progress Bar -->
-      <div class="h-1 md:h-1.5 w-full bg-gray-700 rounded-full cursor-pointer" @click="seek">
+      <div class="h-1 md:h-1.5 w-full bg-gray-700/30 dark:bg-gray-700 rounded-full cursor-pointer" @click="seek">
         <div 
           class="h-full rounded-full transition-all duration-100" 
           :style="{ width: progress + '%', backgroundColor: accentColor }"
