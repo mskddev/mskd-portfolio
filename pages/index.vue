@@ -1,11 +1,7 @@
 <template>
+  <AppNavbar />
   <div class="relative min-h-screen bg-white text-gray-900 overflow-hidden">
-    <!-- Mesh Gradient Background -->
-    <div class="fixed inset-0 z-0 overflow-hidden">
-      <div class="absolute -top-[20%] -left-[10%] w-[500px] h-[500px] rounded-full bg-purple-300 mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
-      <div class="absolute top-[20%] -right-[10%] w-[500px] h-[500px] rounded-full bg-yellow-300 mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
-      <div class="absolute -bottom-[10%] left-[20%] w-[500px] h-[500px] rounded-full bg-pink-300 mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000"></div>
-    </div>
+
 
     <!-- Content (Bento Grid) -->
     <main class="relative z-10 container mx-auto px-6 py-12">
