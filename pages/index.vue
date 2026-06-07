@@ -1,7 +1,10 @@
 <template>
-  <div class="bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 min-h-screen transition-colors duration-300">
+  <div class="bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 min-h-screen transition-colors duration-300 overflow-hidden">
+    <!-- Colorful Mesh Background -->
     <div id="blob-container" class="fixed inset-0 z-0">
-      <div class="blob absolute bg-neutral-400/10 dark:bg-neutral-600/10 w-96 h-96 rounded-full blur-[120px]"></div>
+      <div class="blob blob-1 absolute bg-blue-500/20 w-96 h-96 rounded-full blur-[120px]"></div>
+      <div class="blob blob-2 absolute bg-purple-500/20 w-96 h-96 rounded-full blur-[120px]"></div>
+      <div class="blob blob-3 absolute bg-pink-500/20 w-96 h-96 rounded-full blur-[120px]"></div>
     </div>
 
     <main class="relative z-10 flex flex-col items-center justify-center min-h-[80vh] text-center max-w-3xl mx-auto">
@@ -35,7 +38,6 @@ let roleIndex = 0;
 const scramble = async (targetText) => {
   const chars = "!<>-_\\/[]{}—=+*^?#";
   const maxLength = Math.max(displayedText.value.length, targetText.length);
-
   for (let i = 0; i < maxLength; i++) {
     let temp = targetText.split('');
     for (let j = i; j < maxLength; j++) {
@@ -54,26 +56,42 @@ const typeRole = async () => {
     await scramble(roles[roleIndex]);
   }
 };
-
 onMounted(() => {
   typeRole();
-  gsap.to(".blob", {
-    x: "random(-100, 100)",
-    y: "random(-100, 100)",
-    duration: 10,
-    repeat: -1,
-    yoyo: true,
-    ease: "sine.inOut"
+
+  // Mouse tracking logic
+  const handleMouseMove = (e) => {
+    const { clientX, clientY } = e;
+    const xPos = (clientX / window.innerWidth - 0.5) * 100;
+    const yPos = (clientY / window.innerHeight - 0.5) * 100;
+
+    // Move blobs based on cursor, each with a different "multiplier" for parallax feel
+    gsap.to(".blob-1", { x: xPos * 1.5, y: yPos * 1.5, duration: 2, ease: "power2.out" });
+    gsap.to(".blob-2", { x: xPos * -2, y: yPos * -1, duration: 2.5, ease: "power2.out" });
+    gsap.to(".blob-3", { x: xPos * 0.8, y: yPos * 2, duration: 3, ease: "power2.out" });
+  };
+
+  window.addEventListener("mousemove", handleMouseMove);
+
+  // Cleanup
+  onUnmounted(() => {
+    window.removeEventListener("mousemove", handleMouseMove);
   });
 });
 </script>
 
-<style>
-.blob { will-change: transform; }
+<style scoped>
+.blob {
+  will-change: transform;
+  mix-blend-mode: screen; /* Makes them overlap beautifully */
+}
+.blob-1 { top: 10%; left: 10%; }
+.blob-2 { top: 40%; right: 10%; }
+.blob-3 { bottom: 10%; left: 30%; }
+
 .animate-pulse { animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
-/* Shiny text effect */
 .shiny-text {
   color: #000;
   background: linear-gradient(135deg, #000, #444, #000);
@@ -81,7 +99,6 @@ onMounted(() => {
   -webkit-background-clip: text;
   text-shadow: 0px 2px 4px rgba(255, 255, 255, 0.2);
 }
-
 .dark .shiny-text {
   color: #fff;
   background: linear-gradient(135deg, #fff, #888, #fff);
