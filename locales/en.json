@@ -3,5 +3,39 @@
     "home": "Home",
     "contact": "Contact",
     "music": "Music"
+  },
+  "index": {
+    "greeting": "Hi, I'm a",
+    "description": "Building sleek, modern interfaces with a focus on experience, performance, and clean design.",
+    "techStackTitle": "My Tech Stack",
+    "roles": {
+      "developer": "Developer",
+      "designer": "Designer",
+      "problemSolver": "Problem Solver"
+    }
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "subtitle": "plz don't ˙◠˙"
+  },
+  "music": {
+    "title": "Music",
+    "nowPlaying": "Now Playing",
+    "playlist": "Playlist",
+    "noTrack": "No track selected"
+  },
+  "skills": {
+    "javascript": "Core logic and dynamic client-side interactions.",
+    "typescript": "Type-safe architecture for scalable applications.",
+    "python": "Backend logic, automation, and data processing.",
+    "obsidian": "Knowledge management and technical documentation.",
+    "vue": "Reactive, component-based user interfaces.",
+    "tailwind": "Utility-first styling for responsive designs.",
+    "intellij": "Primary IDE for streamlined development and debugging.",
+    "docker": "Containerized deployment and environment parity.",
+    "linux": "OS environment, shell scripting, and server management.",
+    "github": "Version control and CI/CD automation workflows.",
+    "postman": "API testing, debugging, and development.",
+    "php": "Server-side scripting for dynamic web content."
   }
 }

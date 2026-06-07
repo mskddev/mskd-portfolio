@@ -12,7 +12,7 @@
     >
       <div class="flex items-center gap-3 mb-4">
         <Icon
-            :icon="skill.icon"
+            :name="skill.icon"
             class="text-3xl"
             :style="{ color: skill.color }"
         />
@@ -22,28 +22,26 @@
       </div>
 
       <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-        {{ skill.description }}
+        {{ $t(`skills.${skill.key}`) }}
       </p>
     </div>
   </div>
 </template>
 
 <script setup>
-import { Icon } from '@iconify/vue';
-
 const skills = [
-  { name: 'JavaScript', icon: 'logos:javascript', color: '#EAB308', description: 'Core logic and dynamic client-side interactions.' },
-  { name: 'TypeScript', icon: 'logos:typescript-icon', color: '#3B82F6', description: 'Type-safe architecture for scalable applications.' },
-  { name: 'Python', icon: 'logos:python', color: '#3776ab', description: 'Backend logic, automation, and data processing.' },
-  { name: 'Obsidian', icon: 'logos:obsidian-icon', color: '#7b3fe4', description: 'Knowledge management and technical documentation.' },
-  { name: 'Vue.js', icon: 'logos:vue', color: '#22C55E', description: 'Reactive, component-based user interfaces.' },
-  { name: 'Tailwind CSS', icon: 'logos:tailwindcss-icon', color: '#06B6D4', description: 'Utility-first styling for responsive designs.' },
-  { name: 'IntelliJ IDEA', icon: 'logos:intellij-idea', color: '#FE2957', description: 'Primary IDE for streamlined development and debugging.' },
-  { name: 'Docker', icon: 'logos:docker-icon', color: '#2496ed', description: 'Containerized deployment and environment parity.' },
-  { name: 'Linux', icon: 'logos:linux-tux', color: '#fcc624', description: 'OS environment, shell scripting, and server management.' },
-  { name: 'GitHub', icon: 'mdi:github', color: '#26272a', description: 'Version control and CI/CD automation workflows.' },
-  { name: 'Postman', icon: 'logos:postman-icon', color: '#ff6c37', description: 'API testing, debugging, and development.' },
-  { name: 'PHP', icon: 'logos:php', color: '#777bb4', description: 'Server-side scripting for dynamic web content.' },
+  { key: 'javascript', name: 'JavaScript', icon: 'logos:javascript', color: '#EAB308' },
+  { key: 'typescript', name: 'TypeScript', icon: 'logos:typescript-icon', color: '#3B82F6' },
+  { key: 'python', name: 'Python', icon: 'logos:python', color: '#3776ab' },
+  { key: 'obsidian', name: 'Obsidian', icon: 'logos:obsidian-icon', color: '#7b3fe4' },
+  { key: 'vue', name: 'Vue.js', icon: 'logos:vue', color: '#22C55E' },
+  { key: 'tailwind', name: 'Tailwind CSS', icon: 'logos:tailwindcss-icon', color: '#06B6D4' },
+  { key: 'intellij', name: 'IntelliJ IDEA', icon: 'logos:intellij-idea', color: '#FE2957' },
+  { key: 'docker', name: 'Docker', icon: 'logos:docker-icon', color: '#2496ed' },
+  { key: 'linux', name: 'Linux', icon: 'logos:linux-tux', color: '#fcc624' },
+  { key: 'github', name: 'GitHub', icon: 'mdi:github', color: '#26272a' },
+  { key: 'postman', name: 'Postman', icon: 'logos:postman-icon', color: '#ff6c37' },
+  { key: 'php', name: 'PHP', icon: 'logos:php', color: '#777bb4' },
 ];
 </script>
 

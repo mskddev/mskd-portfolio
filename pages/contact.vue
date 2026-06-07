@@ -5,8 +5,8 @@
     </div>
 
     <main class="relative z-10 py-20 px-6 max-w-sm mx-auto">
-      <h1 class="text-4xl md:text-5xl font-bold text-center mb-2">Get in Touch</h1>
-      <p class="text-center text-neutral-500 mb-12 text-sm italic">plz don't ˙◠˙</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-center mb-2">{{ $t('contact.title') }}</h1>
+      <p class="text-center text-neutral-500 mb-12 text-sm italic">{{ $t('contact.subtitle') }}</p>
 
       <div class="flex flex-col gap-4">
         <a
@@ -21,7 +21,7 @@
             transitionDelay: `${index * 100}ms`
           }"
         >
-          <Icon :icon="contact.icon" class="text-2xl" />
+          <Icon :name="contact.icon" class="text-2xl" />
           <span class="font-medium text-lg">{{ contact.name }}</span>
         </a>
       </div>
@@ -30,7 +30,6 @@
 </template>
 
 <script setup>
-import { Icon } from '@iconify/vue';
 import { onMounted } from 'vue';
 import { gsap } from 'gsap';
 
@@ -40,6 +39,7 @@ const contacts = [
   { name: 'Gmail', icon: 'logos:google-gmail', color: '#EA4335', url: 'mailto:mskd.dev@gmail.com' },
   { name: 'GitHub', icon: 'mdi:github', color: '#121212', url: 'https://github.com/mskddev' },
 ];
+
 
 onMounted(() => {
   gsap.to(".blob", {

@@ -53,7 +53,8 @@
 <script setup>
 import MiniPlayer from "~/components/MiniPlayer.vue";
 
-const { locale, switchLocalePath } = useI18n()
+const { locale } = useI18n()
+const switchLocalePath = useSwitchLocalePath()
 const localePath = useLocalePath()
 const colorMode = useColorMode()
 const mobileMenuOpen = ref(false)

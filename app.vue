@@ -2,16 +2,17 @@
 const i18nHead = useLocaleHead({
   addSeoAttributes: true
 })
-useHead({
+useHead(() => ({
   htmlAttrs: {
     lang: i18nHead.value.htmlAttrs?.lang,
     dir: i18nHead.value.htmlAttrs?.dir
   }
-})
+}))
+const currentDir = computed(() => i18nHead.value.htmlAttrs?.dir || 'ltr')
 </script>
 
 <template>
-  <div :dir="i18nHead.htmlAttrs?.dir">
+  <div :dir="currentDir">
     <NuxtPage />
     <AppNavbar />
   </div>

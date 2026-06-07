@@ -94,22 +94,32 @@
 
 <script setup>
 import * as mm from 'music-metadata-browser';
+import { ref, computed, watch, onMounted, nextTick } from 'vue';
 
-const isPlaying = ref(false)
+const {
+  isPlaying,
+  playlist,
+  currentIndex,
+  progress,
+  songTitle,
+  songArtist,
+  coverUrl,
+  accentColor,
+  seekTo,
+  currentSong,
+  selectSong,
+  togglePlay,
+  nextSong
+} = useAudio()
+
 const audioPlayer = ref(null)
-const progress = ref(0)
-const currentIndex = ref(0)
-const coverUrl = ref(null)
 const coverImage = ref(null)
-const playlist = ref([])
-const songTitle = ref('Loading...')
-const songArtist = ref('')
-const accentColor = ref('#9333EA')
 
 const isLongTitle = computed(() => songTitle.value && songTitle.value.length > 25)
 
 // Load all music files from the public/music folder
 const loadPlaylist = async () => {
+  if (playlist.value.length > 0) return
   try {
     const response = await fetch('/api/music')
     const files = await response.json()
@@ -128,8 +138,6 @@ const loadPlaylist = async () => {
     playlist.value = []
   }
 }
-
-const currentSong = computed(() => playlist.value[currentIndex.value] || { title: '', url: '' })
 
 // Extract accent color from cover art
 const extractColor = () => {
@@ -188,6 +196,10 @@ const loadMetadata = async () => {
     if (metadata.common.picture && metadata.common.picture.length > 0) {
       const pic = metadata.common.picture[0]
       const imageBlob = new Blob([new Uint8Array(pic.data)], { type: pic.format })
+      
+      if (coverUrl.value && coverUrl.value.startsWith('blob:')) {
+        URL.revokeObjectURL(coverUrl.value)
+      }
       coverUrl.value = URL.createObjectURL(imageBlob)
     } else {
       coverUrl.value = null
@@ -206,7 +218,7 @@ const loadMetadata = async () => {
 onMounted(async () => {
   await loadPlaylist()
   await nextTick()
-  loadMetadata()
+  await loadMetadata()
   // Set default volume
   if (audioPlayer.value) {
     audioPlayer.value.volume = 0.7
@@ -214,32 +226,31 @@ onMounted(async () => {
 })
 
 // Watch for song changes
-watch(() => currentIndex.value, () => {
-  loadMetadata()
+watch(currentIndex, async () => {
+  await loadMetadata()
+  if (isPlaying.value && audioPlayer.value) {
+    await nextTick()
+    audioPlayer.value.play().catch(err => console.error(err))
+  }
 })
 
-const togglePlay = () => {
-  isPlaying.value ? audioPlayer.value.pause() : audioPlayer.value.play()
-  isPlaying.value = !isPlaying.value
-}
-
-const nextSong = () => {
-  // Pick a random song (shuffle)
-  if (playlist.value.length > 1) {
-    let newIndex
-    do {
-      newIndex = Math.floor(Math.random() * playlist.value.length)
-    } while (newIndex === currentIndex.value)
-    currentIndex.value = newIndex
+// Watch isPlaying state
+watch(isPlaying, (playing) => {
+  if (!audioPlayer.value) return
+  if (playing) {
+    audioPlayer.value.play().catch(err => console.error(err))
+  } else {
+    audioPlayer.value.pause()
   }
-  playAfterSwitch()
-}
+})
 
-const playAfterSwitch = async () => {
-  await nextTick()
-  audioPlayer.value.play()
-  isPlaying.value = true
-}
+// Watch seekTo state
+watch(seekTo, (newVal) => {
+  if (newVal !== null && audioPlayer.value && audioPlayer.value.duration) {
+    audioPlayer.value.currentTime = (newVal / 100) * audioPlayer.value.duration
+    seekTo.value = null
+  }
+})
 
 const updateProgress = () => {
   if (audioPlayer.value) {

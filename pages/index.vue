@@ -9,35 +9,42 @@
 
     <main class="relative z-10 flex flex-col items-center justify-center min-h-[80vh] text-center max-w-3xl mx-auto">
       <h1 class="text-5xl md:text-7xl font-bold">
-        <div>Hi, I'm a</div>
+        <div>{{ $t('index.greeting') }}</div>
         <span class="shiny-text font-mono block mt-4 h-[1.2em] md:h-[1.2em]">
           {{ displayedText }}<span class="animate-pulse">|</span>
         </span>
       </h1>
       <p class="text-neutral-600 dark:text-neutral-400 text-lg md:text-xl mt-6 px-4">
-        Building sleek, modern interfaces with a focus on experience, performance, and clean design.
+        {{ $t('index.description') }}
       </p>
     </main>
 
     <section class="relative z-10 py-20 border-t border-neutral-200 dark:border-neutral-800">
-      <h2 class="text-3xl font-bold text-center mb-8">My Tech Stack</h2>
+      <h2 class="text-3xl font-bold text-center mb-8">{{ $t('index.techStackTitle') }}</h2>
       <TechStack />
     </section>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, onUnmounted, computed, watch } from 'vue';
 import { gsap } from 'gsap';
 import TechStack from "~/components/TechStack.vue";
 
-const roles = ['Developer', 'Designer', 'Problem Solver'];
-const displayedText = ref(roles[0]);
+const { t, locale } = useI18n()
+
+const roles = computed(() => [
+  t('index.roles.developer'),
+  t('index.roles.designer'),
+  t('index.roles.problemSolver')
+]);
+
+const displayedText = ref('');
 let roleIndex = 0;
 
 const scramble = async (targetText) => {
   const chars = "!<>-_\\/[]{}—=+*^?#";
-  const maxLength = Math.max(displayedText.value.length, targetText.length);
+  const maxLength = Math.max(displayedText.value ? displayedText.value.length : 0, targetText ? targetText.length : 0);
   for (let i = 0; i < maxLength; i++) {
     let temp = targetText.split('');
     for (let j = i; j < maxLength; j++) {
@@ -52,11 +59,17 @@ const scramble = async (targetText) => {
 const typeRole = async () => {
   while (true) {
     await new Promise(resolve => setTimeout(resolve, 2000));
-    roleIndex = (roleIndex + 1) % roles.length;
-    await scramble(roles[roleIndex]);
+    roleIndex = (roleIndex + 1) % roles.value.length;
+    await scramble(roles.value[roleIndex]);
   }
 };
+
+watch(locale, () => {
+  scramble(roles.value[roleIndex]);
+});
+
 onMounted(() => {
+  displayedText.value = roles.value[0];
   typeRole();
 
   // Mouse tracking logic
