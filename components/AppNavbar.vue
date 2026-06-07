@@ -60,6 +60,11 @@
       <div class="hidden md:block w-[1.5px] h-6 bg-gray-400 dark:bg-white/20"></div>
 
       <ClientOnly>
+        <div class="flex items-center gap-2">
+          <button @click="toggleLanguage" class="p-2 rounded-full hover:bg-white/20">
+            {{ locale === 'en' ? 'FA' : 'EN' }}
+          </button>
+
         <button @click="toggleTheme" class="p-1.5 md:p-2 rounded-full hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white flex-shrink-0">
           <transition name="fade" mode="out-in">
             <Icon
