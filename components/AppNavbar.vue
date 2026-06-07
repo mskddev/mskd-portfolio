@@ -1,42 +1,41 @@
-
 <template>
   <nav class="fixed bottom-6 w-full z-50 flex justify-center px-3 md:px-6 pointer-events-none">
-    <!-- pointer-events-auto ensures the buttons are clickable even if the nav is fixed -->
-    <div class="pointer-events-auto flex items-center gap-2 md:gap-6 px-3 md:px-6 py-2 md:py-3 bg-white/20 dark:bg-black/20 backdrop-blur-xl rounded-full border border-white/30 dark:border-white/10 shadow-2xl max-w-full relative" style="overflow: clip;">
-      
-      <!-- Mobile: Hamburger Menu -->
+    <div class="pointer-events-auto flex items-center gap-2 md:gap-6 px-3 md:px-6 py-2 md:py-3 bg-white/20 dark:bg-black/20 backdrop-blur-xl rounded-full border border-white/30 dark:border-white/10 shadow-2xl max-w-full relative">
+
+      <div class="absolute inset-0 rounded-full -z-10" style="overflow: hidden;">
+      </div>
+
       <div class="md:hidden relative">
-        <button 
-          @click="mobileMenuOpen = !mobileMenuOpen" 
-          class="p-1.5 rounded-full hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white"
+        <button
+            @click="mobileMenuOpen = !mobileMenuOpen"
+            class="p-1.5 rounded-full hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white"
         >
           <Icon :name="mobileMenuOpen ? 'ic:round-close' : 'ic:round-menu'" class="w-5 h-5" />
         </button>
-        
-        <!-- Mobile Menu Dropdown -->
+
         <transition name="menu">
-          <div 
-            v-show="mobileMenuOpen"
-            class="absolute bottom-full left-0 mb-3 bg-white/90 dark:bg-black/90 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-white/10 shadow-2xl py-2 min-w-[140px] z-[100]"
+          <div
+              v-show="mobileMenuOpen"
+              class="absolute bottom-full left-0 mb-3 bg-white/90 dark:bg-black/90 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-white/10 shadow-2xl py-2 min-w-[140px] z-[100]"
           >
-            <NuxtLink 
-              to="/" 
-              @click="mobileMenuOpen = false"
-              class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm"
+            <NuxtLink
+                to="/"
+                @click="mobileMenuOpen = false"
+                class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm"
             >
               Home
             </NuxtLink>
-            <NuxtLink 
-              to="/contact" 
-              @click="mobileMenuOpen = false"
-              class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm"
+            <NuxtLink
+                to="/contact"
+                @click="mobileMenuOpen = false"
+                class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm"
             >
               Contact
             </NuxtLink>
-            <NuxtLink 
-              to="/music" 
-              @click="mobileMenuOpen = false"
-              class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm"
+            <NuxtLink
+                to="/music"
+                @click="mobileMenuOpen = false"
+                class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm"
             >
               Music
             </NuxtLink>
@@ -44,7 +43,6 @@
         </transition>
       </div>
 
-      <!-- Desktop: Nav Links -->
       <NuxtLink to="/" class="hidden md:block px-3 py-2 rounded-full hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white whitespace-nowrap">
         Home
       </NuxtLink>
