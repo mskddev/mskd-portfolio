@@ -16,10 +16,6 @@
       </p>
     </main>
 
-    <section class="relative z-10 py-20">
-      <ProjectSpotlight />
-    </section>
-
     <section class="relative z-10 py-20 border-t border-neutral-200 dark:border-neutral-800">
       <h2 class="text-3xl font-bold text-center mb-8">My Tech Stack</h2>
       <TechStack />
@@ -31,7 +27,6 @@
 import { ref, onMounted } from 'vue';
 import { gsap } from 'gsap';
 import TechStack from "~/components/TechStack.vue";
-import ProjectSpotlight from "~/components/ProjectSpotlight.vue";
 
 const roles = ['Developer', 'Designer', 'Problem Solver'];
 const displayedText = ref(roles[0]);
