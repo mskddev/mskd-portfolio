@@ -1,23 +1,27 @@
 <template>
-  <!-- Grid set to 3 columns on desktop -->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-8">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 p-8">
     <div
         v-for="(skill, index) in skills"
         :key="skill.name"
-        class="fade-in-card border-2 border-dashed rounded-3xl p-6 transition-all duration-500 hover:scale-[1.02]"
+        class="fade-in-card border rounded-3xl p-6 transition-all duration-500 hover:scale-[1.02]"
         :style="{
-        backgroundColor: skill.color + '15',
         borderColor: skill.color,
-        transitionDelay: `${index * 100}ms`
+        backgroundColor: `${skill.color}15`,
+        transitionDelay: `${index * 50}ms`
       }"
     >
       <div class="flex items-center gap-3 mb-4">
-        <!-- Using Iconify icons -->
-        <Icon :icon="skill.icon" class="text-3xl" :style="{ color: skill.color }" />
-        <h3 class="font-bold text-xl text-neutral-800">{{ skill.name }}</h3>
+        <Icon
+            :icon="skill.icon"
+            class="text-3xl"
+            :style="{ color: skill.color }"
+        />
+        <h3 class="font-bold text-xl text-neutral-900 dark:text-neutral-100">
+          {{ skill.name }}
+        </h3>
       </div>
 
-      <p class="text-sm text-neutral-700 leading-relaxed">
+      <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
         {{ skill.description }}
       </p>
     </div>
@@ -28,17 +32,22 @@
 import { Icon } from '@iconify/vue';
 
 const skills = [
-  { name: 'JavaScript', icon: 'logos:javascript', color: '#f7df1e', description: 'Core logic, asynchronous flows, and dynamic client-side interactions.' },
-  { name: 'TypeScript', icon: 'logos:typescript-icon', color: '#3178c6', description: 'Type-safe architecture for large-scale applications and better DX.' },
-  { name: 'Docker', icon: 'logos:docker-icon', color: '#2496ed', description: 'Environment parity and containerized deployment pipelines.' },
-  { name: 'GitHub', icon: 'mdi:github', color: '#181717', description: 'Version control, collaborative workflows, and CI/CD automation.' },
-  { name: 'Vue.js', icon: 'logos:vue', color: '#42b883', description: 'Progressive framework for building reactive, component-based UIs.' },
-  { name: 'Tailwind CSS', icon: 'logos:tailwindcss-icon', color: '#38bdf8', description: 'Utility-first styling for rapid, responsive UI development.' }
+  { name: 'JavaScript', icon: 'logos:javascript', color: '#EAB308', description: 'Core logic and dynamic client-side interactions.' },
+  { name: 'TypeScript', icon: 'logos:typescript-icon', color: '#3B82F6', description: 'Type-safe architecture for scalable applications.' },
+  { name: 'Python', icon: 'logos:python', color: '#3776ab', description: 'Backend logic, automation, and data processing.' },
+  { name: 'Obsidian', icon: 'logos:obsidian-icon', color: '#7b3fe4', description: 'Knowledge management and technical documentation.' },
+  { name: 'Vue.js', icon: 'logos:vue', color: '#22C55E', description: 'Reactive, component-based user interfaces.' },
+  { name: 'Tailwind CSS', icon: 'logos:tailwindcss-icon', color: '#06B6D4', description: 'Utility-first styling for responsive designs.' },
+  { name: 'IntelliJ IDEA', icon: 'logos:intellij-idea', color: '#FE2957', description: 'Primary IDE for streamlined development and debugging.' },
+  { name: 'Docker', icon: 'logos:docker-icon', color: '#2496ed', description: 'Containerized deployment and environment parity.' },
+  { name: 'Linux', icon: 'logos:linux-tux', color: '#fcc624', description: 'OS environment, shell scripting, and server management.' },
+  { name: 'GitHub', icon: 'mdi:github', color: '#26272a', description: 'Version control and CI/CD automation workflows.' },
+  { name: 'Postman', icon: 'logos:postman-icon', color: '#ff6c37', description: 'API testing, debugging, and development.' },
+  { name: 'PHP', icon: 'logos:php', color: '#777bb4', description: 'Server-side scripting for dynamic web content.' },
 ];
 </script>
 
 <style scoped>
-/* Fading and sliding animation */
 .fade-in-card {
   opacity: 0;
   transform: translateY(20px);

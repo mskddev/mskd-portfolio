@@ -1,12 +1,10 @@
 <template>
-  <div class="relative min-h-screen bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 p-6 overflow-hidden transition-colors duration-300 flex flex-col items-center justify-center">
-
-    <div id="blob-container" class="absolute inset-0 z-0">
+  <div class="bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 min-h-screen transition-colors duration-300">
+    <div id="blob-container" class="fixed inset-0 z-0">
       <div class="blob absolute bg-neutral-400/10 dark:bg-neutral-600/10 w-96 h-96 rounded-full blur-[120px]"></div>
-      <div class="blob absolute bg-neutral-500/10 dark:bg-neutral-500/10 w-80 h-80 rounded-full blur-[100px] right-0 top-0"></div>
     </div>
 
-    <main class="relative z-10 text-center max-w-3xl mb-16">
+    <main class="relative z-10 flex flex-col items-center justify-center min-h-[80vh] text-center max-w-3xl mx-auto">
       <h1 class="text-5xl md:text-7xl font-bold">
         <div>Hi, I'm a</div>
         <span class="shiny-text font-mono block mt-4 h-[1.2em] md:h-[1.2em]">
@@ -18,7 +16,11 @@
       </p>
     </main>
 
-    <section class="relative z-10 w-full max-w-4xl">
+    <section class="relative z-10 py-20">
+      <ProjectSpotlight />
+    </section>
+
+    <section class="relative z-10 py-20 border-t border-neutral-200 dark:border-neutral-800">
       <h2 class="text-3xl font-bold text-center mb-8">My Tech Stack</h2>
       <TechStack />
     </section>
@@ -29,6 +31,7 @@
 import { ref, onMounted } from 'vue';
 import { gsap } from 'gsap';
 import TechStack from "~/components/TechStack.vue";
+import ProjectSpotlight from "~/components/ProjectSpotlight.vue";
 
 const roles = ['Developer', 'Designer', 'Problem Solver'];
 const displayedText = ref(roles[0]);
