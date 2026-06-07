@@ -4,15 +4,13 @@ const i18nHead = useLocaleHead({
 })
 useHead(() => ({
   htmlAttrs: {
-    lang: i18nHead.value.htmlAttrs?.lang,
-    dir: i18nHead.value.htmlAttrs?.dir
+    lang: i18nHead.value.htmlAttrs?.lang
   }
 }))
-const currentDir = computed(() => i18nHead.value.htmlAttrs?.dir || 'ltr')
 </script>
 
 <template>
-  <div :dir="currentDir">
+  <div>
     <NuxtPage />
     <AppNavbar />
   </div>

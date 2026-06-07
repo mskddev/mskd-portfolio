@@ -18,3 +18,29 @@ body {
 .blob {
     will-change: transform;
 }
+
+/* IranYekan Persian Font */
+@font-face {
+    font-family: 'iranYekan';
+    src: url('/fonts/iranyekan-regular.woff2') format('woff2'),
+         url('/fonts/iranyekan-regular.woff') format('woff'),
+         url('/fonts/iranyekan-regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'iranYekan';
+    src: url('/fonts/iranyekan-bold.woff2') format('woff2'),
+         url('/fonts/iranyekan-bold.woff') format('woff'),
+         url('/fonts/iranyekan-bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Apply iranYekan for Persian language */
+html[lang="fa"] {
+    font-family: 'iranYekan', system-ui, -apple-system, sans-serif !important;
+}

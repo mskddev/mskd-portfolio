@@ -8,7 +8,7 @@
     </div>
 
     <main class="relative z-10 max-w-5xl mx-auto px-4 py-12 md:py-24">
-      <h1 class="text-4xl md:text-5xl font-bold mb-8 md:mb-12 text-center ltr:md:text-left rtl:md:text-right">
+      <h1 class="text-4xl md:text-5xl font-bold mb-8 md:mb-12 text-center md:text-left">
         {{ $t('music.title') }}
       </h1>
 
@@ -115,7 +115,7 @@
                   </div>
                   <div class="min-w-0">
                     <p 
-                      class="font-semibold text-sm md:text-base truncate group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform duration-300"
+                      class="font-semibold text-sm md:text-base truncate group-hover:translate-x-1 transition-transform duration-300"
                       :class="currentIndex === index ? 'text-neutral-950 dark:text-white font-bold' : 'text-neutral-700 dark:text-neutral-300'"
                     >
                       {{ cleanTrackTitle(track.title) }}
