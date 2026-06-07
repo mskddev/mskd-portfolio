@@ -1,76 +1,70 @@
 <template>
-  <div class="relative min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-white overflow-hidden">
-    <!-- Content -->
-    <main class="relative z-10 container mx-auto px-6 py-12 flex items-center justify-center min-h-screen">
-      <div class="max-w-2xl w-full">
-        <div class="p-8 md:p-12 bg-white/30 dark:bg-black/20 backdrop-blur-lg rounded-3xl border border-white/50 dark:border-white/10 shadow-xl">
-          <h1 class="text-4xl md:text-5xl font-bold mb-6">Get in Touch</h1>
-          <p class="text-lg mb-8 text-gray-700 dark:text-gray-300">
-            Have a project in mind or just want to chat? Feel free to reach out!
-          </p>
-          
-          <div class="space-y-6">
-            <!-- Email -->
-            <a 
-              href="mailto:hello@example.com" 
-              class="flex items-center gap-4 p-4 rounded-2xl hover:bg-white/20 dark:hover:bg-white/5 transition-all group"
-            >
-              <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Icon name="ic:round-email" class="w-6 h-6 text-purple-500" />
-              </div>
-              <div>
-                <div class="font-semibold">Email</div>
-                <div class="text-sm text-gray-600 dark:text-gray-400">hello@example.com</div>
-              </div>
-            </a>
+  <div class="bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 min-h-screen transition-colors duration-300">
+    <div id="blob-container" class="fixed inset-0 z-0">
+      <div class="blob absolute bg-neutral-400/10 dark:bg-neutral-600/10 w-96 h-96 rounded-full blur-[120px]"></div>
+    </div>
 
-            <!-- GitHub -->
-            <a 
-              href="https://github.com/yourusername" 
-              target="_blank"
-              class="flex items-center gap-4 p-4 rounded-2xl hover:bg-white/20 dark:hover:bg-white/5 transition-all group"
-            >
-              <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Icon name="ic:baseline-code" class="w-6 h-6 text-purple-500" />
-              </div>
-              <div>
-                <div class="font-semibold">GitHub</div>
-                <div class="text-sm text-gray-600 dark:text-gray-400">@yourusername</div>
-              </div>
-            </a>
+    <main class="relative z-10 py-20 px-6 max-w-sm mx-auto">
+      <h1 class="text-4xl md:text-5xl font-bold text-center mb-2">Get in Touch</h1>
+      <p class="text-center text-neutral-500 mb-12 text-sm italic">plz don't ˙◠˙</p>
 
-            <!-- Twitter/X -->
-            <a 
-              href="https://twitter.com/yourusername" 
-              target="_blank"
-              class="flex items-center gap-4 p-4 rounded-2xl hover:bg-white/20 dark:hover:bg-white/5 transition-all group"
-            >
-              <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Icon name="ic:round-alternate-email" class="w-6 h-6 text-purple-500" />
-              </div>
-              <div>
-                <div class="font-semibold">Twitter</div>
-                <div class="text-sm text-gray-600 dark:text-gray-400">@yourusername</div>
-              </div>
-            </a>
-
-            <!-- LinkedIn -->
-            <a 
-              href="https://linkedin.com/in/yourusername" 
-              target="_blank"
-              class="flex items-center gap-4 p-4 rounded-2xl hover:bg-white/20 dark:hover:bg-white/5 transition-all group"
-            >
-              <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Icon name="ic:round-business" class="w-6 h-6 text-purple-500" />
-              </div>
-              <div>
-                <div class="font-semibold">LinkedIn</div>
-                <div class="text-sm text-gray-600 dark:text-gray-400">Your Name</div>
-              </div>
-            </a>
-          </div>
-        </div>
+      <div class="flex flex-col gap-4">
+        <a
+            v-for="(contact, index) in contacts"
+            :key="contact.name"
+            :href="contact.url"
+            target="_blank"
+            class="fade-in-card border rounded-2xl p-4 transition-all duration-500 hover:scale-[1.02] flex items-center gap-4"
+            :style="{
+            borderColor: contact.color,
+            backgroundColor: `${contact.color}10`,
+            transitionDelay: `${index * 100}ms`
+          }"
+        >
+          <Icon :icon="contact.icon" class="text-2xl" />
+          <span class="font-medium text-lg">{{ contact.name }}</span>
+        </a>
       </div>
     </main>
   </div>
 </template>
+
+<script setup>
+import { Icon } from '@iconify/vue';
+import { onMounted } from 'vue';
+import { gsap } from 'gsap';
+
+const contacts = [
+  { name: 'Telegram', icon: 'logos:telegram', color: '#26A5E4', url: 'https://web.telegram.org/k/#681620363' },
+  { name: 'Instagram', icon: 'skill-icons:instagram', color: '#E1306C', url: 'https://instagram.com/mskd__' },
+  { name: 'Gmail', icon: 'logos:google-gmail', color: '#EA4335', url: 'mailto:mskd.dev@gmail.com' },
+  { name: 'GitHub', icon: 'mdi:github', color: '#121212', url: 'https://github.com/mskddev' },
+];
+
+onMounted(() => {
+  gsap.to(".blob", {
+    x: "random(-100, 100)",
+    y: "random(-100, 100)",
+    duration: 10,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut"
+  });
+});
+</script>
+
+<style scoped>
+.blob { will-change: transform; }
+.fade-in-card {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
