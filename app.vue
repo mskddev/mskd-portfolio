@@ -13,5 +13,6 @@ useHead({
 <template>
   <div :dir="i18nHead.htmlAttrs?.dir">
     <NuxtPage />
+    <AppNavbar />
   </div>
 </template>
