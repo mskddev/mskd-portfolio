@@ -13,20 +13,17 @@
         </button>
 
         <transition name="menu">
-          <div
-              v-show="mobileMenuOpen"
-              class="absolute bottom-full left-0 mb-3 bg-white/90 dark:bg-black/90 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-white/10 shadow-2xl py-2 min-w-[140px] z-[100]"
-          >
-            <NuxtLink :to="localePath('/')" @click="mobileMenuOpen = false" class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm">Home</NuxtLink>
-            <NuxtLink :to="localePath('/contact')" @click="mobileMenuOpen = false" class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm">Contact</NuxtLink>
-            <NuxtLink :to="localePath('/music')" @click="mobileMenuOpen = false" class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm">Music</NuxtLink>
+          <div v-show="mobileMenuOpen" class="absolute bottom-full left-0 mb-3 bg-white/90 dark:bg-black/90 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-white/10 shadow-2xl py-2 min-w-[140px] z-[100]">
+            <NuxtLink :to="localePath('/')" @click="mobileMenuOpen = false" class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm">{{ $t('nav.home') }}</NuxtLink>
+            <NuxtLink :to="localePath('/contact')" @click="mobileMenuOpen = false" class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm">{{ $t('nav.contact') }}</NuxtLink>
+            <NuxtLink :to="localePath('/music')" @click="mobileMenuOpen = false" class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm">{{ $t('nav.music') }}</NuxtLink>
           </div>
         </transition>
       </div>
 
-      <NuxtLink :to="localePath('/')" class="hidden md:block px-3 py-2 rounded-full hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white whitespace-nowrap">Home</NuxtLink>
-      <NuxtLink :to="localePath('/contact')" class="hidden md:block px-3 py-2 rounded-full hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white whitespace-nowrap">Contact</NuxtLink>
-      <NuxtLink :to="localePath('/music')" class="hidden md:block px-3 py-2 rounded-full hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white whitespace-nowrap">Music</NuxtLink>
+      <NuxtLink :to="localePath('/')" class="hidden md:block px-3 py-2 rounded-full hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white whitespace-nowrap">{{ $t('nav.home') }}</NuxtLink>
+      <NuxtLink :to="localePath('/contact')" class="hidden md:block px-3 py-2 rounded-full hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white whitespace-nowrap">{{ $t('nav.contact') }}</NuxtLink>
+      <NuxtLink :to="localePath('/music')" class="hidden md:block px-3 py-2 rounded-full hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white whitespace-nowrap">{{ $t('nav.music') }}</NuxtLink>
 
       <div class="hidden md:block w-[1.5px] h-6 bg-gray-400 dark:bg-white/20"></div>
       <MiniPlayer />
@@ -70,10 +67,3 @@ const toggleTheme = () => {
   colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
 }
 </script>
-
-<style>
-.fade-enter-active, .fade-leave-active { transition: opacity 0.3s ease, transform 0.3s ease; }
-.fade-enter-from, .fade-leave-to { opacity: 0; transform: rotate(90deg) scale(0.5); }
-.menu-enter-active, .menu-leave-active { transition: opacity 0.2s ease, transform 0.2s ease; }
-.menu-enter-from, .menu-leave-to { opacity: 0; transform: translateY(10px); }
-</style>

@@ -1,4 +1,5 @@
 import tailwindcss from "@tailwindcss/vite";
+import { resolve } from 'path';
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -9,11 +10,13 @@ export default defineNuxtConfig({
   ],
   i18n: {
     locales: [
-      { code: 'en', name: 'English', dir: 'ltr' },
-      { code: 'fa', name: 'Persian', dir: 'rtl' }
+      { code: 'en', name: 'English', dir: 'ltr', file: 'en.json' },
+      { code: 'fa', name: 'Persian', dir: 'rtl', file: 'fa.json' }
     ],
     defaultLocale: 'en',
-    strategy: 'prefix_except_default' // /en/contact, /fa/contact, but /contact for english
+    strategy: 'prefix_except_default',
+    langDir: resolve('./locales/'),
+    vueI18n: resolve('./i18n.config.ts')
   },
   colorMode: { classSuffix: '' },
   css: ['./assets/main.css'],
