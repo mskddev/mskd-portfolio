@@ -17,6 +17,7 @@
             <NuxtLink :to="localePath('/')" @click="mobileMenuOpen = false" class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm">{{ $t('nav.home') }}</NuxtLink>
             <NuxtLink :to="localePath('/contact')" @click="mobileMenuOpen = false" class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm">{{ $t('nav.contact') }}</NuxtLink>
             <NuxtLink :to="localePath('/music')" @click="mobileMenuOpen = false" class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm">{{ $t('nav.music') }}</NuxtLink>
+            <NuxtLink :to="localePath('/wall')" @click="mobileMenuOpen = false" class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm">{{ $t('nav.wall') }}</NuxtLink>
           </div>
         </transition>
       </div>
@@ -24,6 +25,7 @@
       <NuxtLink :to="localePath('/')" class="hidden md:block px-3 py-2 rounded-full hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white whitespace-nowrap">{{ $t('nav.home') }}</NuxtLink>
       <NuxtLink :to="localePath('/contact')" class="hidden md:block px-3 py-2 rounded-full hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white whitespace-nowrap">{{ $t('nav.contact') }}</NuxtLink>
       <NuxtLink :to="localePath('/music')" class="hidden md:block px-3 py-2 rounded-full hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white whitespace-nowrap">{{ $t('nav.music') }}</NuxtLink>
+      <NuxtLink :to="localePath('/wall')" class="hidden md:block px-3 py-2 rounded-full hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white whitespace-nowrap">{{ $t('nav.wall') }}</NuxtLink>
 
       <div class="hidden md:block w-[1.5px] h-6 bg-gray-400 dark:bg-white/20"></div>
       <MiniPlayer />
