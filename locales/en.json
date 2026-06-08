@@ -40,8 +40,8 @@
     "php": "Server-side scripting for dynamic web content."
   },
   "wall": {
-    "title": "Hacker Wall",
-    "description": "Leave a message on the wall. Any blacklisted words will trigger the live glitchy scrambler effect.",
+    "title": "Wall",
+    "description": "Leave a message on the wall.",
     "form": {
       "namePlaceholder": "Your Name",
       "messagePlaceholder": "Type your message...",

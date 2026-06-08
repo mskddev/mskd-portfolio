@@ -120,13 +120,6 @@
                       {{ formatTimestamp(post.timestamp) }}
                     </span>
                   </div>
-                  <!-- Glitch Tag Indicator -->
-                  <span 
-                    v-if="post.isFlagged" 
-                    class="ml-auto text-[9px] font-mono font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-rose-500/10 dark:bg-rose-400/10 text-rose-500 dark:text-rose-400 border border-rose-500/20 dark:border-rose-400/20 select-none animate-pulse"
-                  >
-                    GLITCH_DETECTED
-                  </span>
                 </div>
 
                 <!-- Card Message -->
