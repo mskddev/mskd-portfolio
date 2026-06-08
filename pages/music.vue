@@ -1,3 +1,3 @@
-<template>
+<<template>
   <p>something</p>
-</template>
+</template>>

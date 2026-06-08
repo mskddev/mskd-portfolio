@@ -52,9 +52,21 @@ body {
     font-display: swap;
 }
 
-/* Apply iranYekan for Persian language */
-html[lang="fa"] {
-    --font-sans: 'iranYekan', system-ui, -apple-system, sans-serif !important;
-    --font-mono: 'iranYekan', monospace !important;
+/* Apply iranYekan for Persian language — text elements only, no layout disruption */
+.lang-fa p,
+.lang-fa h1,
+.lang-fa h2,
+.lang-fa h3,
+.lang-fa h4,
+.lang-fa h5,
+.lang-fa h6,
+.lang-fa span,
+.lang-fa a,
+.lang-fa li,
+.lang-fa label,
+.lang-fa button,
+.lang-fa input,
+.lang-fa textarea,
+.lang-fa blockquote {
     font-family: 'iranYekan', system-ui, -apple-system, sans-serif !important;
 }

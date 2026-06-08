@@ -1,10 +1,10 @@
 <script setup>
-const i18nHead = useLocaleHead({
-  addSeoAttributes: true
-})
+const { locale } = useI18n()
+
 useHead(() => ({
   htmlAttrs: {
-    lang: i18nHead.value.htmlAttrs?.lang
+    lang: locale.value,
+    class: locale.value === 'fa' ? 'lang-fa' : ''
   }
 }))
 </script>
