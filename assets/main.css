@@ -10,63 +10,81 @@ body {
 }
 
 @keyframes spin-once {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
 }
-.animate-spin-once { animation: spin-once 0.5s ease-in-out; }
+
+.animate-spin-once {
+    animation: spin-once 0.5s ease-in-out;
+}
 
 .blob {
     will-change: transform;
 }
 
-/* IranYekan Persian Font */
+/* IranSans Persian Font */
 @font-face {
-    font-family: 'iranYekan';
-    src: url('/fonts/IRANYekanXFaNum-Regular.ttf') format('truetype');
+    font-family: 'iranSans';
+    src: url('/fonts/IRANSansXFaNum-RegularD4.ttf') format('truetype');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'iranYekan';
-    src: url('/fonts/IRANYekanXFaNum-Bold.ttf') format('truetype');
+    font-family: 'iranSans';
+    src: url('/fonts/IRANSansXFaNum-BoldD4.ttf') format('truetype');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'iranYekan';
-    src: url('/fonts/IRANYekanXFaNum-Medium.ttf') format('truetype');
+    font-family: 'iranSans';
+    src: url('/fonts/IRANSansXFaNum-MediumD4.ttf') format('truetype');
     font-weight: 500;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'iranYekan';
-    src: url('/fonts/IRANYekanXFaNum-Light.ttf') format('truetype');
+    font-family: 'iranSans';
+    src: url('/fonts/IRANSansXFaNum-LightD4.ttf') format('truetype');
     font-weight: 300;
     font-style: normal;
     font-display: swap;
 }
 
-/* Apply iranYekan for Persian language — text elements only, no layout disruption */
-.lang-fa p,
-.lang-fa h1,
-.lang-fa h2,
-.lang-fa h3,
-.lang-fa h4,
-.lang-fa h5,
-.lang-fa h6,
-.lang-fa span,
-.lang-fa a,
-.lang-fa li,
-.lang-fa label,
-.lang-fa button,
-.lang-fa input,
-.lang-fa textarea,
+/* Apply iranSans for Persian language */
+text elements only, --font-sans:
+
+'iranSans'
+,
+system-ui, -apple-system, sans-serif
+
+!important
+;
+--font-mono:
+
+'iranSans'
+,
+monospace
+
+!important
+;
+font-family:
+
+'iranSans'
+,
+system-ui, -apple-system, sans-serif
+
+!important
+;
+-fa textarea,
 .lang-fa blockquote {
     font-family: 'iranYekan', system-ui, -apple-system, sans-serif !important;
 }
