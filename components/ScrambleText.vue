@@ -37,7 +37,7 @@ const scramble = () => {
 
 onMounted(() => {
   scramble();
-  intervalId = setInterval(scramble, 50);
+  intervalId = setInterval(scramble, 200);
 });
 
 onUnmounted(() => {

@@ -1,10 +1,5 @@
 <template>
   <div class="bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 min-h-screen transition-colors duration-300 relative overflow-hidden pb-32">
-    <!-- Animated background blob -->
-    <div id="blob-container" class="fixed inset-0 z-0 pointer-events-none">
-      <div class="blob absolute bg-emerald-500/10 dark:bg-emerald-500/5 w-[500px] h-[500px] rounded-full blur-[150px] top-[-10%] left-[-10%]"></div>
-      <div class="blob absolute bg-rose-500/10 dark:bg-rose-500/5 w-[500px] h-[500px] rounded-full blur-[150px] bottom-[-10%] right-[-10%]"></div>
-    </div>
 
     <main class="relative z-10 max-w-6xl mx-auto px-4 md:px-8 py-16">
       <!-- Header -->
@@ -103,15 +98,16 @@
             <div
               v-for="post in posts"
               :key="post.id"
-              class="post-card bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-neutral-200/50 dark:border-neutral-800/50 rounded-3xl p-6 shadow-sm hover:shadow-xl hover:scale-[1.01] hover:border-emerald-500/30 dark:hover:border-rose-500/30 transition-all duration-300 flex flex-col justify-between"
+              class="post-card bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-neutral-200/50 dark:border-neutral-800/50 rounded-3xl p-6 shadow-sm hover:shadow-xl hover:scale-[1.01] hover:border-rose-500/30 dark:hover:border-rose-400/30 hover:ring-2 hover:ring-rose-500/20 dark:hover:ring-rose-400/20 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <!-- Card Header with Avatar & Meta -->
                 <div class="flex items-center gap-3.5 mb-4">
-                  <div 
-                    v-html="getAvatarSvg(post.sender_name)" 
-                    class="w-10 h-10 rounded-full border border-neutral-200/80 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-950 flex-shrink-0 flex items-center justify-center overflow-hidden"
-                  ></div>
+                  <img
+                    :src="`https://api.dicebear.com/9.x/glyphs/svg?seed=${encodeURIComponent(post.sender_name || 'Anonymous')}`"
+                    :alt="post.sender_name"
+                    class="w-10 h-10 rounded-full border border-neutral-200/80 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-950 flex-shrink-0 object-cover"
+                  />
                   <div class="min-w-0">
                     <h4 class="font-bold text-sm text-neutral-800 dark:text-neutral-200 truncate">
                       {{ post.sender_name }}
@@ -144,10 +140,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
-import { createAvatar } from '@dicebear/core';
-import * as glyphs from '@dicebear/collection';
-import { gsap } from 'gsap';
+import { ref } from 'vue';
 import ScrambleText from '~/components/ScrambleText.vue';
 
 // Define the shape of a post
@@ -172,18 +165,6 @@ const nameError = ref('');
 const messageError = ref('');
 const submitError = ref('');
 const isSubmitting = ref(false);
-
-// Generate Dicebear Glyph Avatar
-const getAvatarSvg = (name: string) => {
-  try {
-    return createAvatar(glyphs.glyphs, {
-      seed: name || 'Anonymous',
-    }).toString();
-  } catch (error) {
-    console.error('Error creating avatar:', error);
-    return '';
-  }
-};
 
 // Form Validation
 const validateForm = () => {
@@ -287,23 +268,9 @@ const formatTimestamp = (dateStr: string) => {
   }
 };
 
-onMounted(() => {
-  // Animate the blobs
-  gsap.to(".blob", {
-    x: "random(-80, 80)",
-    y: "random(-80, 80)",
-    duration: 12,
-    repeat: -1,
-    yoyo: true,
-    ease: "sine.inOut"
-  });
-});
 </script>
 
 <style scoped>
-.blob {
-  will-change: transform;
-}
 .post-card {
   animation: scaleUpIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
