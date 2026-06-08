@@ -14,7 +14,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         <!-- Message Form Panel -->
-        <section class="lg:col-span-1 bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-neutral-200/50 dark:border-neutral-800/50 rounded-3xl p-6 md:p-8 shadow-xl relative">
+        <section class="lg:col-span-1 bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-neutral-200 dark:border-neutral-800 rounded-3xl p-6 md:p-8 relative">
           <form @submit.prevent="submitPost" class="space-y-6">
             <div>
               <label for="sender_name" class="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2">
@@ -65,7 +65,7 @@
             <button
               type="submit"
               :disabled="isSubmitting"
-              class="w-full py-3.5 px-6 rounded-2xl bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-100 font-semibold text-sm transition-all shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+              class="w-full py-3.5 px-6 rounded-2xl border border-neutral-800 dark:border-neutral-200 bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-100 font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
             >
               <Icon v-if="isSubmitting" name="svg-spinners:ring-resize" class="w-4 h-4" />
               <span>{{ isSubmitting ? $t('wall.form.submitting') : $t('wall.form.submit') }}</span>
@@ -97,7 +97,7 @@
             <div
               v-for="post in posts"
               :key="post.id"
-              class="post-card bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-neutral-200/50 dark:border-neutral-800/50 rounded-3xl p-6 shadow-sm hover:shadow-xl hover:scale-[1.01] hover:border-rose-500/30 dark:hover:border-rose-400/30 hover:ring-2 hover:ring-rose-500/20 dark:hover:ring-rose-400/20 transition-all duration-300 flex flex-col justify-between"
+              class="post-card bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-neutral-200 dark:border-neutral-800 rounded-3xl p-6 hover:scale-[1.01] hover:border-rose-500/50 dark:hover:border-rose-400/50 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <!-- Card Header with Avatar & Meta -->
