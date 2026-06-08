@@ -10,10 +10,13 @@ importers:
     dependencies:
       '@dicebear/collection':
         specifier: ^9.4.2
-        version: 9.4.2(@dicebear/core@9.4.2)
+        version: 9.4.2(@dicebear/core@10.1.0)
       '@dicebear/core':
-        specifier: ^9.4.2
-        version: 9.4.2
+        specifier: ^10.1.0
+        version: 10.1.0
+      '@dicebear/styles':
+        specifier: ^10.1.0
+        version: 10.1.0
       '@nuxt/icon':
         specifier: 2.2.2
         version: 2.2.2(magicast@0.5.3)(vite@7.3.5(@types/node@25.9.2)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.48.0)(yaml@2.9.0))(vue@3.5.35(typescript@6.0.3))
@@ -291,9 +294,9 @@ packages:
     peerDependencies:
       '@dicebear/core': ^9.0.0
 
-  '@dicebear/core@9.4.2':
-    resolution: {integrity: sha512-MF0042+Z3s8PGZKZLySfhft28bUa3B1iq0e5NSjCvY8gfMi5aIH/iRJGRJa1N9Jz1BNkxYb4yvJ/N9KO8Z6Y+w==}
-    engines: {node: '>=18.0.0'}
+  '@dicebear/core@10.1.0':
+    resolution: {integrity: sha512-OzwokGKfSJCTHNATS87Rl3Fbf00FvqKamitVaBsgm535paz09Vdgwv4QxwHR6CZUsrCdMJn+j/RfZX4o2iNk5g==}
+    engines: {node: '>=22.0.0'}
 
   '@dicebear/croodles-neutral@9.4.2':
     resolution: {integrity: sha512-oG5IeUdtiYshQ89gkAVcl5w3xAEi5UZX2fTzIyelpBPCG176l7VuuFzlxi2umnB3E6LVHYy06DXvUo/p+rXB2Q==}
@@ -414,6 +417,9 @@ packages:
     engines: {node: '>=18.0.0'}
     peerDependencies:
       '@dicebear/core': ^9.0.0
+
+  '@dicebear/styles@10.1.0':
+    resolution: {integrity: sha512-IrCy3X5TQvlqigKmErsHqQuTwXthbGtzf0cgd6gOugx01LIXCMNNCUjnPKWchHvhmu4ACJ7xwfjQ1Myl20wd5Q==}
 
   '@dicebear/thumbs@9.4.2':
     resolution: {integrity: sha512-ccWvDBqbkWS5uzHbsg5L6uML6vBfX7jT3J3jHCQksvz8haHItxTK02w+6e1UavZUsvza4lG5X/XY3eji3siJ4Q==}
@@ -5135,168 +5141,168 @@ snapshots:
 
   '@colordx/core@5.4.3': {}
 
-  '@dicebear/adventurer-neutral@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/adventurer-neutral@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/adventurer@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/adventurer@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/avataaars-neutral@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/avataaars-neutral@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/avataaars@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/avataaars@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/big-ears-neutral@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/big-ears-neutral@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/big-ears@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/big-ears@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/big-smile@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/big-smile@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/bottts-neutral@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/bottts-neutral@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/bottts@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/bottts@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/collection@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/collection@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/adventurer': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/adventurer-neutral': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/avataaars': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/avataaars-neutral': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/big-ears': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/big-ears-neutral': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/big-smile': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/bottts': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/bottts-neutral': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/core': 9.4.2
-      '@dicebear/croodles': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/croodles-neutral': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/dylan': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/fun-emoji': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/glass': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/icons': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/identicon': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/initials': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/lorelei': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/lorelei-neutral': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/micah': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/miniavs': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/notionists': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/notionists-neutral': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/open-peeps': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/personas': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/pixel-art': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/pixel-art-neutral': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/rings': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/shapes': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/thumbs': 9.4.2(@dicebear/core@9.4.2)
-      '@dicebear/toon-head': 9.4.2(@dicebear/core@9.4.2)
+      '@dicebear/adventurer': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/adventurer-neutral': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/avataaars': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/avataaars-neutral': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/big-ears': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/big-ears-neutral': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/big-smile': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/bottts': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/bottts-neutral': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/core': 10.1.0
+      '@dicebear/croodles': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/croodles-neutral': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/dylan': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/fun-emoji': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/glass': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/icons': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/identicon': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/initials': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/lorelei': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/lorelei-neutral': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/micah': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/miniavs': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/notionists': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/notionists-neutral': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/open-peeps': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/personas': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/pixel-art': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/pixel-art-neutral': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/rings': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/shapes': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/thumbs': 9.4.2(@dicebear/core@10.1.0)
+      '@dicebear/toon-head': 9.4.2(@dicebear/core@10.1.0)
 
-  '@dicebear/core@9.4.2':
-    dependencies:
-      '@types/json-schema': 7.0.15
+  '@dicebear/core@10.1.0': {}
 
-  '@dicebear/croodles-neutral@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/croodles-neutral@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/croodles@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/croodles@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/dylan@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/dylan@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/fun-emoji@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/fun-emoji@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/glass@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/glass@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/icons@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/icons@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/identicon@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/identicon@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/initials@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/initials@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/lorelei-neutral@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/lorelei-neutral@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/lorelei@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/lorelei@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/micah@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/micah@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/miniavs@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/miniavs@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/notionists-neutral@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/notionists-neutral@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/notionists@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/notionists@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/open-peeps@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/open-peeps@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/personas@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/personas@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/pixel-art-neutral@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/pixel-art-neutral@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/pixel-art@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/pixel-art@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/rings@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/rings@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/shapes@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/shapes@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
 
-  '@dicebear/thumbs@9.4.2(@dicebear/core@9.4.2)':
-    dependencies:
-      '@dicebear/core': 9.4.2
+  '@dicebear/styles@10.1.0': {}
 
-  '@dicebear/toon-head@9.4.2(@dicebear/core@9.4.2)':
+  '@dicebear/thumbs@9.4.2(@dicebear/core@10.1.0)':
     dependencies:
-      '@dicebear/core': 9.4.2
+      '@dicebear/core': 10.1.0
+
+  '@dicebear/toon-head@9.4.2(@dicebear/core@10.1.0)':
+    dependencies:
+      '@dicebear/core': 10.1.0
 
   '@dxup/nuxt@0.4.1(magicast@0.5.3)(typescript@6.0.3)':
     dependencies:

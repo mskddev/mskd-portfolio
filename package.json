@@ -11,7 +11,8 @@
   },
   "dependencies": {
     "@dicebear/collection": "^9.4.2",
-    "@dicebear/core": "^9.4.2",
+    "@dicebear/core": "^10.1.0",
+    "@dicebear/styles": "^10.1.0",
     "@nuxt/icon": "2.2.2",
     "@nuxtjs/i18n": "10.4.0",
     "bad-words-next": "^3.2.0",

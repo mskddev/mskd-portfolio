@@ -103,7 +103,7 @@
                 <!-- Card Header with Avatar & Meta -->
                 <div class="flex items-center gap-3.5 mb-4">
                   <img
-                    :src="`https://api.dicebear.com/9.x/glyphs/svg?seed=${encodeURIComponent(post.sender_name || 'Anonymous')}`"
+                    :src="getAvatarUrl(post.sender_name)"
                     :alt="post.sender_name"
                     class="w-10 h-10 rounded-full border border-neutral-200/80 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-950 flex-shrink-0 object-cover"
                   />
@@ -141,6 +141,17 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import ScrambleText from '~/components/ScrambleText.vue';
+import { Style, Avatar } from '@dicebear/core';
+import glyphsDefinition from '@dicebear/styles/glyphs.json';
+
+const glyphsStyle = new Style(glyphsDefinition as any);
+
+const getAvatarUrl = (seed?: string) => {
+  const avatar = new Avatar(glyphsStyle, {
+    seed: seed || 'Anonymous',
+  });
+  return avatar.toDataUri();
+};
 
 // Define the shape of a post
 interface Post {
