@@ -10,81 +10,105 @@ body {
 }
 
 @keyframes spin-once {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
-
-.animate-spin-once {
-    animation: spin-once 0.5s ease-in-out;
-}
+.animate-spin-once { animation: spin-once 0.5s ease-in-out; }
 
 .blob {
     will-change: transform;
 }
 
-/* IranSans Persian Font */
+/* Peyda Persian Font */
 @font-face {
-    font-family: 'iranSans';
-    src: url('/fonts/IRANSansXFaNum-RegularD4.ttf') format('truetype');
+    font-family: 'peyda';
+    src: url('/fonts/PeydaFaNum-Thin.ttf') format('truetype');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'peyda';
+    src: url('/fonts/PeydaFaNum-ExtraLight.ttf') format('truetype');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'peyda';
+    src: url('/fonts/PeydaFaNum-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'peyda';
+    src: url('/fonts/PeydaFaNum-Regular.ttf') format('truetype');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'iranSans';
-    src: url('/fonts/IRANSansXFaNum-BoldD4.ttf') format('truetype');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'iranSans';
-    src: url('/fonts/IRANSansXFaNum-MediumD4.ttf') format('truetype');
+    font-family: 'peyda';
+    src: url('/fonts/PeydaFaNum-Medium.ttf') format('truetype');
     font-weight: 500;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'iranSans';
-    src: url('/fonts/IRANSansXFaNum-LightD4.ttf') format('truetype');
-    font-weight: 300;
+    font-family: 'peyda';
+    src: url('/fonts/PeydaFaNum-SemiBold.ttf') format('truetype');
+    font-weight: 600;
     font-style: normal;
     font-display: swap;
 }
 
-/* Apply iranSans for Persian language */
-text elements only, --font-sans:
+@font-face {
+    font-family: 'peyda';
+    src: url('/fonts/PeydaFaNum-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
 
-'iranSans'
-,
-system-ui, -apple-system, sans-serif
+@font-face {
+    font-family: 'peyda';
+    src: url('/fonts/PeydaFaNum-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
 
-!important
-;
---font-mono:
+@font-face {
+    font-family: 'peyda';
+    src: url('/fonts/PeydaFaNum-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
 
-'iranSans'
-,
-monospace
-
-!important
-;
-font-family:
-
-'iranSans'
-,
-system-ui, -apple-system, sans-serif
-
-!important
-;
--fa textarea,
+/* Apply peyda for Persian language — text elements only, no layout disruption */
+.lang-fa p,
+.lang-fa h1,
+.lang-fa h2,
+.lang-fa h3,
+.lang-fa h4,
+.lang-fa h5,
+.lang-fa h6,
+.lang-fa span,
+.lang-fa a,
+.lang-fa li,
+.lang-fa label,
+.lang-fa button,
+.lang-fa input,
+.lang-fa textarea,
 .lang-fa blockquote {
-    font-family: 'iranYekan', system-ui, -apple-system, sans-serif !important;
+    font-family: 'peyda', system-ui, -apple-system, sans-serif !important;
+    direction: rtl;
+    text-align: right;
 }
