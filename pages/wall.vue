@@ -107,18 +107,18 @@
                     :alt="post.sender_name"
                     class="w-10 h-10 rounded-full border border-neutral-200/80 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-950 flex-shrink-0 object-cover"
                   />
-                  <div class="min-w-0">
-                    <h4 class="font-bold text-sm text-neutral-800 dark:text-neutral-200 truncate">
+                  <div class="min-w-0 flex flex-col items-start">
+                    <h4 dir="auto" class="font-bold text-sm text-neutral-800 dark:text-neutral-200 truncate max-w-full text-left">
                       {{ post.sender_name }}
                     </h4>
-                    <span class="text-[10px] font-mono text-neutral-400 dark:text-neutral-500 block">
+                    <span dir="ltr" class="text-[10px] font-mono text-neutral-400 dark:text-neutral-500 block text-left">
                       {{ formatTimestamp(post.timestamp) }}
                     </span>
                   </div>
                 </div>
 
                 <!-- Card Message -->
-                <div class="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300 break-words font-medium whitespace-pre-wrap">
+                <div dir="auto" class="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300 break-words font-medium whitespace-pre-wrap">
                   <template v-if="post.isFlagged && post.flaggedWords && post.flaggedWords.length > 0">
                     <template v-for="(part, idx) in parseMessageText(post.message, post.flaggedWords)" :key="idx">
                       <ScrambleText v-if="part.isBad" :text="part.text" />
