@@ -4,7 +4,7 @@
     <main class="relative z-10 max-w-6xl mx-auto px-4 md:px-8 py-16">
       <!-- Header -->
       <header class="text-center mb-16 max-w-2xl mx-auto">
-        <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4 bg-gradient-to-r from-emerald-500 via-neutral-900 to-rose-500 dark:from-emerald-400 dark:via-neutral-100 dark:to-rose-400 bg-clip-text text-transparent">
+        <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4 bg-gradient-to-r from-rose-500 via-neutral-900 to-rose-500 dark:from-rose-400 dark:via-neutral-100 dark:to-rose-400 bg-clip-text text-transparent">
           {{ $t('wall.title') }}
         </h1>
         <p class="text-neutral-600 dark:text-neutral-400 text-base md:text-lg leading-relaxed">
@@ -25,9 +25,9 @@
                 v-model="senderName"
                 type="text"
                 maxLength="30"
-                class="w-full px-4 py-3 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-950/80 focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 dark:focus:ring-emerald-500/30 dark:focus:border-emerald-400 transition-all outline-none text-sm font-medium"
+                class="w-full px-4 py-3 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-950/80 focus:ring-2 focus:ring-rose-500/50 focus:border-rose-500 dark:focus:ring-rose-500/30 dark:focus:border-rose-400 transition-all outline-none text-sm font-medium"
                 :class="{ 'border-rose-500 focus:ring-rose-500/50 dark:border-rose-500': nameError }"
-                placeholder="e.g. Neo"
+                placeholder="Neo"
                 @input="nameError = ''"
               />
               <p v-if="nameError" class="mt-1.5 text-xs text-rose-500 font-medium flex items-center gap-1">
@@ -45,7 +45,7 @@
                 v-model="messageText"
                 rows="4"
                 maxLength="200"
-                class="w-full px-4 py-3 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-950/80 focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 dark:focus:ring-emerald-500/30 dark:focus:border-emerald-400 transition-all outline-none text-sm resize-none"
+                class="w-full px-4 py-3 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-950/80 focus:ring-2 focus:ring-rose-500/50 focus:border-rose-500 dark:focus:ring-rose-500/30 dark:focus:border-rose-400 transition-all outline-none text-sm resize-none"
                 :class="{ 'border-rose-500 focus:ring-rose-500/50 dark:border-rose-500': messageError }"
                 placeholder="What's on your mind?"
                 @input="messageError = ''"
@@ -81,13 +81,12 @@
         <section class="lg:col-span-2">
           <!-- Loading state -->
           <div v-if="pending" class="flex flex-col items-center justify-center py-20 gap-3">
-            <Icon name="svg-spinners:blocks-scale" class="w-10 h-10 text-emerald-500" />
+            <Icon name="svg-spinners:blocks-scale" class="w-10 h-10 text-rose-500" />
             <span class="text-sm text-neutral-500 font-medium">Loading messages...</span>
           </div>
 
           <!-- Empty state -->
-          <div v-else-if="!posts || posts.length === 0" class="flex flex-col items-center justify-center py-20 text-center bg-white/40 dark:bg-neutral-900/40 backdrop-blur-xl border border-neutral-200/50 dark:border-neutral-800/50 rounded-3xl p-8 shadow-sm">
-            <Icon name="ph:pencil-circle-light" class="w-16 h-16 text-neutral-300 dark:text-neutral-700 mb-4 animate-bounce" />
+          <div v-else-if="!posts || posts.length === 0" class="flex flex-col items-center justify-center px-20 py-20 text-center">
             <h3 class="text-lg font-bold text-neutral-700 dark:text-neutral-300 mb-1">
               {{ $t('wall.emptyState') }}
             </h3>
