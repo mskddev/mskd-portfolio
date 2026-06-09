@@ -1,0 +1,39 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches: [main] # This means it runs when you push to the 'main' branch
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest # Tells GitHub to use a standard Linux computer for this job
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4 # This step gets your code from GitHub
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v3 # This step makes sure pnpm is ready
+        with:
+          version: 9
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4 # This step makes sure Node.js is ready
+        with:
+          node-version: 20
+          cache: 'pnpm' # This helps speed things up by caching dependencies
+
+      - name: Install dependencies
+        run: pnpm install # This installs all the packages your project needs
+
+      - name: Build project
+        run: pnpm build # This creates the 'dist/' folder with your website files
+
+      - name: Deploy to FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5 # This is the tool that uploads files via FTP
+        with:
+          server: ${{ secrets.FTP_SERVER }} # Gets the FTP server address from the secret you created
+          username: ${{ secrets.FTP_USERNAME }} # Gets your FTP username from the secret
+          password: ${{ secrets.FTP_PASSWORD }} # Gets your FTP password from the secret
+          local-dir: ./dist/ # Tells the tool to upload the contents of the 'dist/' folder
+          server-dir: /public_html/ # Tells the tool to upload them into the '/public_html/' folder on the server
