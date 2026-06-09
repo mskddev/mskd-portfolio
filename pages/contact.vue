@@ -13,7 +13,12 @@
             :href="contact.url"
             target="_blank"
             dir="ltr"
-            class="contact-card fade-in-card border rounded-2xl p-4 flex items-center gap-4 hover:scale-[1.02] transition-transform duration-300"
+            class="fade-in-card border rounded-2xl p-4 transition-all duration-500 hover:scale-[1.02] flex items-center gap-4"
+            :style="{
+            borderColor: contact.color,
+            backgroundColor: `${contact.color}10`,
+            transitionDelay: `${index * 100}ms`
+          }"
           >
           <Icon :name="contact.icon" class="text-2xl" />
           <span class="font-medium text-lg">{{ contact.name }}</span>
