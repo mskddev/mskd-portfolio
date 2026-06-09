@@ -3,7 +3,7 @@
     <main class="relative z-10 flex flex-col items-center justify-center min-h-[80vh] text-center max-w-3xl mx-auto">
       <h1 class="text-5xl md:text-7xl font-bold">
         <div>{{ $t('index.greeting') }}</div>
-        <span class="shiny-text font-mono block mt-4 h-[1.2em] md:h-[1.2em]">
+        <span class="shiny-text font-mono block mt-4 whitespace-nowrap">
           {{ displayedText }}<span class="animate-pulse">|</span>
         </span>
       </h1>

@@ -1,8 +1,8 @@
 <template>
   <nav class="fixed bottom-6 w-full z-50 flex justify-center px-3 md:px-6 pointer-events-none">
-    <div class="pointer-events-auto flex items-center gap-2 md:gap-6 px-3 md:px-6 py-2 md:py-3 bg-white/20 dark:bg-black/20 backdrop-blur-xl rounded-full border border-white/30 dark:border-white/10 shadow-2xl max-w-full relative">
+    <div class="pointer-events-auto flex items-center gap-2 md:gap-6 px-3 md:px-6 py-2 md:py-3 max-w-full relative rounded-full">
 
-      <div class="absolute inset-0 rounded-full -z-10" style="overflow: hidden;"></div>
+      <div class="absolute inset-0 bg-white/20 dark:bg-black/20 backdrop-blur-xl rounded-full border border-white/30 dark:border-white/10 shadow-2xl -z-10" style="overflow: hidden;"></div>
 
       <div class="md:hidden relative">
         <button
@@ -13,7 +13,7 @@
         </button>
 
         <transition name="menu">
-          <div v-show="mobileMenuOpen" class="absolute bottom-full left-0 mb-3 bg-white/90 dark:bg-black/90 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-white/10 shadow-2xl py-2 min-w-[140px] z-[100]">
+          <div v-show="mobileMenuOpen" class="absolute bottom-full left-0 mb-5 bg-white/20 dark:bg-black/20 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-white/10 shadow-2xl py-2 min-w-[140px] z-[100] isolation-auto">
             <NuxtLink :to="localePath('/')" @click="mobileMenuOpen = false" class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm">{{ $t('nav.home') }}</NuxtLink>
             <NuxtLink :to="localePath('/contact')" @click="mobileMenuOpen = false" class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm">{{ $t('nav.contact') }}</NuxtLink>
             <NuxtLink :to="localePath('/music')" @click="mobileMenuOpen = false" class="block px-4 py-2 hover:bg-white/20 dark:hover:bg-white/10 transition-all text-gray-800 dark:text-white text-sm">{{ $t('nav.music') }}</NuxtLink>
