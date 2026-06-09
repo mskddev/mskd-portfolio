@@ -1,15 +1,26 @@
 <template>
-  <div class="bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 min-h-screen transition-colors duration-300 overflow-hidden">
-    <main class="relative z-10 flex flex-col items-center justify-center min-h-[80vh] text-center max-w-3xl mx-auto">
-      <h1 class="text-5xl md:text-7xl font-bold">
-        <div>{{ $t('index.greeting') }}</div>
-        <span class="shiny-text font-mono block mt-4 whitespace-nowrap">
-          {{ displayedText }}<span class="animate-pulse">|</span>
-        </span>
-      </h1>
-      <p class="text-neutral-600 dark:text-neutral-400 text-lg md:text-xl mt-6 px-4">
-        {{ $t('index.description') }}
-      </p>
+  <div class="bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 min-h-screen transition-colors duration-300 overflow-hidden flex flex-col justify-between">
+    <main class="relative z-10 flex flex-col items-center justify-center min-h-[80vh] text-center max-w-3xl mx-auto px-4 md:px-8 py-12 w-full relative">
+      
+      <!-- ASCII art background wrapper -->
+      <div class="absolute inset-0 z-0 pointer-events-none flex items-center justify-center overflow-visible">
+        <div class="w-[300px] h-[300px] sm:w-[450px] sm:h-[450px] md:w-[600px] md:h-[600px] absolute left-1/2 -translate-x-[15%] sm:-translate-x-[10%] top-1/2 -translate-y-1/2 opacity-35 dark:opacity-20 transition-all duration-500">
+          <StatueAscii />
+        </div>
+      </div>
+
+      <!-- Text Content wrapper -->
+      <div class="relative z-10 select-text flex flex-col items-center">
+        <h1 class="text-5xl md:text-7xl font-bold">
+          <div>{{ $t('index.greeting') }}</div>
+          <span class="shiny-text font-mono block mt-4 whitespace-nowrap">
+            {{ displayedText }}<span class="animate-pulse">|</span>
+          </span>
+        </h1>
+        <p class="text-neutral-600 dark:text-neutral-400 text-lg md:text-xl mt-6 max-w-2xl px-4">
+          {{ $t('index.description') }}
+        </p>
+      </div>
     </main>
 
     <section class="relative z-10 py-20 border-t border-neutral-200 dark:border-neutral-800">
