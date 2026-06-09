@@ -6,19 +6,15 @@
       <h1 class="text-4xl md:text-5xl font-bold text-center mb-2">{{ $t('contact.title') }}</h1>
       <p class="text-center text-neutral-500 mb-12 text-sm italic">{{ $t('contact.subtitle') }}</p>
 
-      <div class="flex flex-col gap-4">
-        <a
+      <div class="flex flex-col gap-4" dir="ltr">
+          <a
             v-for="(contact, index) in contacts"
             :key="contact.name"
             :href="contact.url"
             target="_blank"
-            class="fade-in-card border rounded-2xl p-4 transition-all duration-500 hover:scale-[1.02] flex items-center gap-4"
-            :style="{
-            borderColor: contact.color,
-            backgroundColor: `${contact.color}10`,
-            transitionDelay: `${index * 100}ms`
-          }"
-        >
+            dir="ltr"
+            class="contact-card fade-in-card border rounded-2xl p-4 flex items-center gap-4 hover:scale-[1.02] transition-transform duration-300"
+          >
           <Icon :name="contact.icon" class="text-2xl" />
           <span class="font-medium text-lg">{{ contact.name }}</span>
         </a>
