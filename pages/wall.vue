@@ -1,12 +1,18 @@
 <template>
-  <div class="bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 min-h-screen transition-colors duration-300 relative overflow-hidden pb-32">
+  <div class="bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 min-h-screen transition-colors duration-300 relative overflow-x-hidden pb-32">
 
     <main class="relative z-10 max-w-6xl mx-auto px-4 md:px-8 py-16">
       <!-- Header -->
       <header class="text-center mb-16 max-w-2xl mx-auto">
-        <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4 bg-gradient-to-r from-rose-500 via-neutral-900 to-rose-500 dark:from-rose-400 dark:via-neutral-100 dark:to-rose-400 bg-clip-text text-transparent">
+        <h1
+            class="text-4xl md:text-6xl font-bold tracking-tight mb-4 pb-2 leading-[1.15]
+                 bg-gradient-to-r from-rose-500 via-neutral-900 to-rose-500
+                 dark:from-rose-400 dark:via-neutral-100 dark:to-rose-400
+                 bg-clip-text text-transparent"
+        >
           {{ $t('wall.title') }}
         </h1>
+
         <p class="text-neutral-600 dark:text-neutral-400 text-base md:text-lg leading-relaxed">
           {{ $t('wall.description') }}
         </p>
@@ -21,11 +27,11 @@
                 {{ $t('wall.form.namePlaceholder') }}
               </label>
               <input
-                id="sender_name"
-                disabled
-                type="text"
-                class="w-full px-4 py-3 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 cursor-not-allowed transition-all outline-none text-sm font-medium"
-                placeholder="Neo"
+                  id="sender_name"
+                  disabled
+                  type="text"
+                  class="w-full px-4 py-3 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 cursor-not-allowed transition-all outline-none text-sm font-medium"
+                  placeholder="Neo"
               />
             </div>
 
@@ -34,18 +40,18 @@
                 {{ $t('wall.form.messagePlaceholder') }}
               </label>
               <textarea
-                id="message"
-                disabled
-                rows="4"
-                class="w-full px-4 py-3 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 cursor-not-allowed transition-all outline-none text-sm resize-none"
-                placeholder="What's on your mind?"
+                  id="message"
+                  disabled
+                  rows="4"
+                  class="w-full px-4 py-3 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 cursor-not-allowed transition-all outline-none text-sm resize-none"
+                  placeholder="What's on your mind?"
               ></textarea>
             </div>
 
             <button
-              type="button"
-              disabled
-              class="w-full py-3.5 px-6 rounded-2xl border border-neutral-800 dark:border-neutral-200 bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 font-semibold text-sm opacity-50 cursor-not-allowed flex items-center justify-center gap-2"
+                type="button"
+                disabled
+                class="w-full py-3.5 px-6 rounded-2xl border border-neutral-800 dark:border-neutral-200 bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 font-semibold text-sm opacity-50 cursor-not-allowed flex items-center justify-center gap-2"
             >
               <Icon name="mdi:lock" class="w-4 h-4" />
               <span>Submissions Locked</span>
@@ -71,17 +77,16 @@
           <!-- Grid of Cards -->
           <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div
-              v-for="post in posts"
-              :key="post.id"
-              class="post-card bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-neutral-200 dark:border-neutral-800 rounded-3xl p-6 hover:scale-[1.01] hover:border-rose-500/50 dark:hover:border-rose-400/50 transition-all duration-300 flex flex-col justify-between"
+                v-for="post in posts"
+                :key="post.id"
+                class="post-card bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-neutral-200 dark:border-neutral-800 rounded-3xl p-6 hover:scale-[1.01] hover:border-rose-500/50 dark:hover:border-rose-400/50 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <!-- Card Header with Avatar & Meta -->
                 <div class="flex items-center gap-3.5 mb-4">
                   <img
-                    :src="getAvatarUrl(post.sender_name)"
-                    :alt="post.sender_name"
-                    class="w-10 h-10 rounded-full border border-neutral-200/80 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-950 flex-shrink-0 object-cover"
+                      :src="getAvatarUrl(post.sender_name)"
+                      :alt="post.sender_name"
+                      class="w-10 h-10 rounded-full border border-neutral-200/80 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-950 flex-shrink-0 object-cover"
                   />
                   <div class="min-w-0 flex flex-col items-start">
                     <h4 dir="auto" class="font-bold text-sm text-neutral-800 dark:text-neutral-200 truncate max-w-full text-left">
@@ -93,7 +98,6 @@
                   </div>
                 </div>
 
-                <!-- Card Message -->
                 <div dir="auto" class="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300 break-words font-medium whitespace-pre-wrap">
                   <template v-if="post.isFlagged && post.flaggedWords && post.flaggedWords.length > 0">
                     <template v-for="(part, idx) in parseMessageText(post.message, post.flaggedWords)" :key="idx">
@@ -129,7 +133,6 @@ const getAvatarUrl = (seed?: string) => {
   return avatar.toDataUri();
 };
 
-// Define the shape of a post
 interface Post {
   id: number;
   sender_name: string;
@@ -139,23 +142,19 @@ interface Post {
   isFlagged: boolean;
 }
 
-// Fetch posts list from the Nuxt API
 const { data: posts, pending, refresh } = await useFetch<Post[]>('/api/posts');
 
-// Form state
 const senderName = ref('');
 const messageText = ref('');
 
-// Validation state
 const nameError = ref('');
 const messageError = ref('');
 const submitError = ref('');
 const isSubmitting = ref(false);
 
-// Form Validation
 const validateForm = () => {
   let isValid = true;
-  
+
   if (!senderName.value || !senderName.value.trim()) {
     nameError.value = useNuxtApp().$i18n.t('wall.validation.nameRequired');
     isValid = false;
@@ -165,7 +164,7 @@ const validateForm = () => {
   } else {
     nameError.value = '';
   }
-  
+
   if (!messageText.value || !messageText.value.trim()) {
     messageError.value = useNuxtApp().$i18n.t('wall.validation.messageRequired');
     isValid = false;
@@ -175,19 +174,17 @@ const validateForm = () => {
   } else {
     messageError.value = '';
   }
-  
+
   return isValid;
 };
 
-// Submit message
 const submitPost = async () => {
   if (!validateForm()) return;
-  
+
   isSubmitting.value = true;
   submitError.value = '';
-  
+
   try {
-    // We use $fetch for action-based posts inside event handlers as useFetch shouldn't be called inside nested handlers
     await $fetch('/api/posts', {
       method: 'POST',
       body: {
@@ -195,11 +192,8 @@ const submitPost = async () => {
         message: messageText.value.trim()
       }
     });
-    
-    // Clear the message input, keep name for convenience
+
     messageText.value = '';
-    
-    // Re-fetch the wall posts list
     await refresh();
   } catch (error: any) {
     console.error('Submit error:', error);
@@ -209,39 +203,29 @@ const submitPost = async () => {
   }
 };
 
-// Split the message by bad words to selectively render ScrambleText
 const parseMessageText = (msg: string, flaggedWords: string[]) => {
   if (!flaggedWords || flaggedWords.length === 0) {
     return [{ text: msg, isBad: false }];
   }
 
-  // Sort bad words by length descending so that sub-words aren't split incorrectly (e.g. 'hacker' before 'hack')
   const sortedWords = [...flaggedWords]
-    .filter(Boolean)
-    .sort((a, b) => b.length - a.length);
+      .filter(Boolean)
+      .sort((a, b) => b.length - a.length);
 
-  if (sortedWords.length === 0) {
-    return [{ text: msg, isBad: false }];
-  }
-
-  // Escape special characters for regex
   const escapedWords = sortedWords.map(w => w.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'));
   const regex = new RegExp(`(${escapedWords.join('|')})`, 'gi');
 
   const parts = msg.split(regex);
-  return parts.map(part => {
-    const isBad = sortedWords.some(badWord => badWord.toLowerCase() === part.toLowerCase());
-    return {
-      text: part,
-      isBad
-    };
-  });
+
+  return parts.map(part => ({
+    text: part,
+    isBad: sortedWords.some(b => b.toLowerCase() === part.toLowerCase())
+  }));
 };
 
-// Nice format for timestamps
 const formatTimestamp = (dateStr: string) => {
   try {
-    const date = new Date(dateStr.replace(' ', 'T') + 'Z'); // Handle SQLite Datetime format
+    const date = new Date(dateStr.replace(' ', 'T') + 'Z');
     return date.toLocaleString(undefined, {
       year: 'numeric',
       month: 'short',
@@ -249,17 +233,17 @@ const formatTimestamp = (dateStr: string) => {
       hour: '2-digit',
       minute: '2-digit'
     });
-  } catch (error) {
+  } catch {
     return dateStr;
   }
 };
-
 </script>
 
 <style scoped>
 .post-card {
   animation: scaleUpIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
 @keyframes scaleUpIn {
   from {
     opacity: 0;
