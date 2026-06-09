@@ -15,25 +15,18 @@
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         <!-- Message Form Panel -->
         <section class="lg:col-span-1 bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-neutral-200 dark:border-neutral-800 rounded-3xl p-6 md:p-8 relative">
-          <form @submit.prevent="submitPost" class="space-y-6">
+          <form @submit.prevent class="space-y-6 opacity-70">
             <div>
               <label for="sender_name" class="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2">
                 {{ $t('wall.form.namePlaceholder') }}
               </label>
               <input
                 id="sender_name"
-                v-model="senderName"
+                disabled
                 type="text"
-                maxLength="30"
-                class="w-full px-4 py-3 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-950/80 focus:ring-2 focus:ring-rose-500/50 focus:border-rose-500 dark:focus:ring-rose-500/30 dark:focus:border-rose-400 transition-all outline-none text-sm font-medium"
-                :class="{ 'border-rose-500 focus:ring-rose-500/50 dark:border-rose-500': nameError }"
+                class="w-full px-4 py-3 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 cursor-not-allowed transition-all outline-none text-sm font-medium"
                 placeholder="Neo"
-                @input="nameError = ''"
               />
-              <p v-if="nameError" class="mt-1.5 text-xs text-rose-500 font-medium flex items-center gap-1">
-                <Icon name="ic:round-error-outline" class="w-3.5 h-3.5" />
-                {{ nameError }}
-              </p>
             </div>
 
             <div>
@@ -42,38 +35,21 @@
               </label>
               <textarea
                 id="message"
-                v-model="messageText"
+                disabled
                 rows="4"
-                maxLength="200"
-                class="w-full px-4 py-3 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-950/80 focus:ring-2 focus:ring-rose-500/50 focus:border-rose-500 dark:focus:ring-rose-500/30 dark:focus:border-rose-400 transition-all outline-none text-sm resize-none"
-                :class="{ 'border-rose-500 focus:ring-rose-500/50 dark:border-rose-500': messageError }"
+                class="w-full px-4 py-3 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 cursor-not-allowed transition-all outline-none text-sm resize-none"
                 placeholder="What's on your mind?"
-                @input="messageError = ''"
               ></textarea>
-              <div class="flex justify-between items-center mt-1.5">
-                <p v-if="messageError" class="text-xs text-rose-500 font-medium flex items-center gap-1">
-                  <Icon name="ic:round-error-outline" class="w-3.5 h-3.5" />
-                  {{ messageError }}
-                </p>
-                <span v-else class="text-neutral-400 dark:text-neutral-600 text-xs"></span>
-                <span class="text-xs font-mono text-neutral-400 dark:text-neutral-500 ml-auto">
-                  {{ messageText.length }}/200
-                </span>
-              </div>
             </div>
 
             <button
-              type="submit"
-              :disabled="isSubmitting"
-              class="w-full py-3.5 px-6 rounded-2xl border border-neutral-800 dark:border-neutral-200 bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-100 font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+              type="button"
+              disabled
+              class="w-full py-3.5 px-6 rounded-2xl border border-neutral-800 dark:border-neutral-200 bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 font-semibold text-sm opacity-50 cursor-not-allowed flex items-center justify-center gap-2"
             >
-              <Icon v-if="isSubmitting" name="svg-spinners:ring-resize" class="w-4 h-4" />
-              <span>{{ isSubmitting ? $t('wall.form.submitting') : $t('wall.form.submit') }}</span>
+              <Icon name="mdi:lock" class="w-4 h-4" />
+              <span>Submissions Locked</span>
             </button>
-
-            <p v-if="submitError" class="text-xs text-rose-500 font-medium text-center bg-rose-500/10 p-2.5 rounded-xl border border-rose-500/20">
-              {{ submitError }}
-            </p>
           </form>
         </section>
 
