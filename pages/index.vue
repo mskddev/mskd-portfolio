@@ -13,7 +13,7 @@
 
       <!-- Text Content wrapper -->
       <div class="relative z-10 select-text flex flex-col items-center">
-        <h1 class="text-5xl md:text-7xl font-bold">
+        <h1 class="text-4xl md:text-7xl font-bold">
           <div>{{ $t('index.greeting') }}</div>
           <span class="shiny-text font-mono block mt-4 whitespace-nowrap">
             {{ displayedText }}<span class="animate-pulse">|</span>
