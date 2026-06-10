@@ -117,17 +117,34 @@ const coverImage = ref(null)
 
 const isLongTitle = computed(() => songTitle.value && songTitle.value.length > 25)
 
-// Load all music files from the public/music folder
+// Load the build-generated manifest from public/music/playlist.json.
 const loadPlaylist = async () => {
   if (playlist.value.length > 0) return
   try {
-    const response = await fetch('/api/music')
+    const response = await fetch('/music/playlist.json', { cache: 'no-store' })
     const files = await response.json()
     const fileArray = Array.isArray(files) ? files : []
-    playlist.value = fileArray.map(file => ({
-      title: file.replace(/^.*\//, '').replace(/\.[^.]+$/, ''),
-      url: file
-    }))
+    playlist.value = fileArray
+      .map((entry) => {
+        if (typeof entry === 'string') {
+          return {
+            title: entry.replace(/^.*\//, '').replace(/\.[^.]+$/, ''),
+            url: entry,
+            artist: 'Unknown Artist'
+          }
+        }
+
+        if (!entry || typeof entry !== 'object' || !entry.url) {
+          return null
+        }
+
+        return {
+          title: entry.title || entry.url.replace(/^.*\//, '').replace(/\.[^.]+$/, ''),
+          url: entry.url,
+          artist: entry.artist || 'Unknown Artist'
+        }
+      })
+      .filter(Boolean)
     
     // Pick a random song to start
     if (playlist.value.length > 0) {
@@ -191,7 +208,11 @@ const loadMetadata = async () => {
     const metadata = await mm.parseBlob(blob)
     
     songTitle.value = metadata.common.title || currentSong.value.title
-    songArtist.value = metadata.common.artist || metadata.common.artists?.join(', ') || 'Unknown Artist'
+    songArtist.value =
+      metadata.common.artist ||
+      metadata.common.artists?.join(', ') ||
+      currentSong.value.artist ||
+      'Unknown Artist'
 
     if (metadata.common.picture && metadata.common.picture.length > 0) {
       const pic = metadata.common.picture[0]
@@ -208,7 +229,7 @@ const loadMetadata = async () => {
   } catch (err) {
     console.error('Failed to load metadata:', err)
     songTitle.value = currentSong.value.title
-    songArtist.value = 'Unknown Artist'
+    songArtist.value = currentSong.value.artist || 'Unknown Artist'
     coverUrl.value = null
     accentColor.value = '#9333EA'
   }

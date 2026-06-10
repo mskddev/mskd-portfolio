@@ -3,6 +3,10 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "generate:music": "node scripts/generate-music-manifest.mjs",
+    "predev": "pnpm generate:music",
+    "prebuild": "pnpm generate:music",
+    "pregenerate": "pnpm generate:music",
     "build": "nuxt build",
     "dev": "TMPDIR=/tmp nuxt dev",
     "generate": "nuxt generate",
