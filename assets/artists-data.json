@@ -13,5 +13,10 @@
     "name": "Radiohead",
     "image": "/images/artists/radio.jpg",
     "description": "Experimental echoes of the mind."
+  },
+  {
+    "name": "Lil Peep",
+    "image": "/images/artists/peep.jpg",
+    "description": "Melancholic emo trap waves."
   }
 ]

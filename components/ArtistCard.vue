@@ -81,14 +81,34 @@ const onPlayClick = async () => {
       })
       
       const artistSongs = formattedSongs.filter((song: any) => clean(song.artist) === clean(props.name))
+      if (artistSongs.length === 0) return
       
-      if (artistSongs.length > 0) {
+      if (playlist.value.length === 0) {
         playlist.value = artistSongs
         currentIndex.value = 0
         isPlaying.value = true
+        return
       }
+      
+      const curSong = currentSong.value
+      
+      // Remove this artist's songs from the existing playlist to avoid duplicates
+      let newQueue = playlist.value.filter((song: any) => clean(song.artist) !== clean(props.name))
+      
+      // Find where current song is in the filtered queue
+      let newCurIdx = newQueue.findIndex((song: any) => song.url === curSong.url)
+      if (newCurIdx === -1) {
+        newCurIdx = 0
+      }
+      
+      // Queue artist's songs next up
+      newQueue.splice(newCurIdx + 1, 0, ...artistSongs)
+      
+      playlist.value = newQueue
+      currentIndex.value = newCurIdx + 1
+      isPlaying.value = true
     } catch (err) {
-      console.error('Failed to set artist playlist:', err)
+      console.error('Failed to queue artist songs next up:', err)
     }
   }
 }
