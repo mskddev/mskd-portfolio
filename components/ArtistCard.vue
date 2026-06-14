@@ -45,7 +45,7 @@ const props = defineProps<{
   isSelected: boolean
 }>()
 
-const { accentColor, playlist, selectSong, togglePlay, currentSong, isPlaying } = useAudio()
+const { accentColor, playlist, selectSong, togglePlay, currentSong, isPlaying, currentIndex } = useAudio()
 
 const isPlayingThisArtist = computed(() => {
   if (!isPlaying.value) return false
@@ -54,20 +54,41 @@ const isPlayingThisArtist = computed(() => {
   return clean(currentSong.value.artist) === clean(props.name)
 })
 
-const onPlayClick = () => {
+const onPlayClick = async () => {
   const clean = (s: string) => s.toLowerCase().replace(/[\s-_]/g, '')
-  const artistSongs = playlist.value.filter(song => clean(song.artist) === clean(props.name))
-  
-  if (artistSongs.length === 0) return
   
   // If a song of this artist is already current
   if (currentSong.value && clean(currentSong.value.artist) === clean(props.name)) {
     togglePlay()
   } else {
-    // Play the first song of this artist
-    const index = playlist.value.findIndex(song => clean(song.artist) === clean(props.name))
-    if (index !== -1) {
-      selectSong(index)
+    try {
+      const response = await fetch('/music/playlist.json', { cache: 'no-store' })
+      const allSongs = await response.json()
+      
+      const formattedSongs = allSongs.map((entry: any) => {
+        if (typeof entry === 'string') {
+          return {
+            title: entry.replace(/^.*\//, '').replace(/\.[^.]+$/, ''),
+            url: entry,
+            artist: 'Unknown Artist'
+          }
+        }
+        return {
+          title: entry.title || entry.url.replace(/^.*\//, '').replace(/\.[^.]+$/, ''),
+          url: entry.url,
+          artist: entry.artist || 'Unknown Artist'
+        }
+      })
+      
+      const artistSongs = formattedSongs.filter((song: any) => clean(song.artist) === clean(props.name))
+      
+      if (artistSongs.length > 0) {
+        playlist.value = artistSongs
+        currentIndex.value = 0
+        isPlaying.value = true
+      }
+    } catch (err) {
+      console.error('Failed to set artist playlist:', err)
     }
   }
 }
