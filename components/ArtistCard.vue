@@ -1,10 +1,11 @@
 <template>
   <div 
     :class="[
-      'relative group h-[500px] w-full rounded-2xl overflow-hidden transition-all duration-500 ease-out border-2 cursor-pointer',
+      'relative group h-[500px] w-full rounded-2xl overflow-hidden transition-all duration-500 ease-out border-2 cursor-pointer force-ltr',
       isSelected ? 'grayscale-0 scale-[1.01]' : 'grayscale hover:grayscale-0 hover:scale-[1.02] border-transparent'
     ]"
     :style="isSelected ? { borderColor: accentColor } : {}"
+    dir="ltr"
   >
     <!-- Image -->
     <img :src="image" :alt="name" class="w-full h-full object-cover" />
@@ -73,6 +74,11 @@ const onPlayClick = () => {
 </script>
 
 <style scoped>
+.force-ltr {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
 .animate-fade-in {
   animation: fadeIn 0.3s ease-out forwards;
 }
