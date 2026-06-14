@@ -82,9 +82,12 @@
                 @click="selectPost(post.id)"
                 :class="[
                   'post-card bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xl border rounded-3xl p-6 hover:scale-[1.01] transition-all duration-300 flex flex-col justify-between cursor-pointer',
-                  selectedPostId === post.id ? 'border-2' : 'border-neutral-200 dark:border-neutral-800 hover:border-rose-500/50 dark:hover:border-rose-400/50'
+                  selectedPostId === post.id ? 'border-2' : 'border-neutral-200 dark:border-neutral-800'
                 ]"
-                :style="selectedPostId === post.id ? { borderColor: accentColor } : {}"
+                :style="{
+                  '--accent-color': accentColor,
+                  borderColor: selectedPostId === post.id ? accentColor : undefined
+                }"
             >
               <div>
                 <div class="flex items-center gap-3.5 mb-4">
@@ -258,6 +261,10 @@ const formatTimestamp = (dateStr: string) => {
 <style scoped>
 .post-card {
   animation: scaleUpIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.post-card:hover {
+  border-color: color-mix(in srgb, var(--accent-color) 50%, transparent) !important;
 }
 
 @keyframes scaleUpIn {
