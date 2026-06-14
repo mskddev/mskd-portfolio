@@ -1,36 +1,65 @@
 <template>
-  <div 
-    :class="[
-      'relative group h-[500px] w-full rounded-2xl overflow-hidden transition-all duration-500 ease-out border-2 cursor-pointer force-ltr',
-      isSelected ? 'grayscale-0 scale-[1.01]' : 'grayscale hover:grayscale-0 hover:scale-[1.02] border-transparent'
-    ]"
-    :style="isSelected ? { borderColor: accentColor } : {}"
-    dir="ltr"
-  >
-    <!-- Image -->
-    <img :src="image" :alt="name" class="w-full h-full object-cover" />
-
-    <!-- Black Gradient Overlay (Bottom to Top) -->
-    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 transition-opacity group-hover:opacity-90"></div>
-
-    <!-- Info -->
-    <div class="absolute bottom-6 left-6 z-20 pr-16 force-ltr" dir="ltr">
-      <h3 class="text-white font-bold text-2xl force-ltr" dir="ltr">{{ name }}</h3>
-      <p class="text-neutral-300 text-sm mt-1 force-ltr" dir="ltr">{{ description }}</p>
+  <div class="relative w-full h-[500px]">
+    <!-- Expanding Waves (Pulsing rings) behind the card when playing -->
+    <div v-if="isPlayingThisArtist" class="absolute inset-0 -z-10 pointer-events-none">
+      <div 
+        class="absolute inset-0 rounded-2xl border-2 animate-ping-slow" 
+        :style="{ borderColor: accentColor }"
+      ></div>
+      <div 
+        class="absolute inset-0 rounded-2xl border border-dashed animate-ping-slower" 
+        :style="{ borderColor: accentColor }"
+      ></div>
     </div>
 
-    <!-- Play/Pause Button on Bottom Right -->
+    <!-- Main Card Container -->
     <div 
-      v-if="isSelected"
-      class="absolute bottom-6 right-6 z-30 transition-all duration-300 animate-fade-in"
+      :class="[
+        'relative group h-full w-full rounded-2xl overflow-hidden transition-all duration-500 ease-out border-2 cursor-pointer force-ltr',
+        isSelected ? 'grayscale-0 scale-[1.01]' : 'grayscale hover:grayscale-0 hover:scale-[1.02] border-transparent',
+        isPlayingThisArtist ? 'animate-breathe-glow' : ''
+      ]"
+      :style="{
+        borderColor: isSelected ? accentColor : undefined,
+        '--glow-color': accentColor
+      }"
+      dir="ltr"
     >
-      <button 
-        @click.stop="onPlayClick"
-        class="w-12 h-12 rounded-full flex items-center justify-center text-white transition-all duration-300 shadow-lg hover:scale-110 active:scale-95 cursor-pointer"
-        :style="{ backgroundColor: accentColor }"
+      <!-- Image -->
+      <img :src="image" :alt="name" class="w-full h-full object-cover" />
+
+      <!-- Black Gradient Overlay (Bottom to Top) -->
+      <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 transition-opacity group-hover:opacity-90"></div>
+
+      <!-- Info -->
+      <div class="absolute bottom-6 left-6 z-20 pr-16 force-ltr" dir="ltr">
+        <!-- Name + Visualizer Row -->
+        <div class="flex items-center gap-3">
+          <h3 class="text-white font-bold text-2xl force-ltr" dir="ltr">{{ name }}</h3>
+          <!-- Dynamic Audio Visualizer Icon -->
+          <div v-if="isPlayingThisArtist || (isSelected && isArtistCurrentButPaused)" class="flex items-end gap-[3px] h-5 w-6 mb-1">
+            <span class="w-[3px] rounded-full transition-all duration-300 animate-bar-1" :class="{ 'paused-bar': !isPlayingThisArtist }" :style="{ backgroundColor: accentColor }"></span>
+            <span class="w-[3px] rounded-full transition-all duration-300 animate-bar-2" :class="{ 'paused-bar': !isPlayingThisArtist }" :style="{ backgroundColor: accentColor }"></span>
+            <span class="w-[3px] rounded-full transition-all duration-300 animate-bar-3" :class="{ 'paused-bar': !isPlayingThisArtist }" :style="{ backgroundColor: accentColor }"></span>
+            <span class="w-[3px] rounded-full transition-all duration-300 animate-bar-4" :class="{ 'paused-bar': !isPlayingThisArtist }" :style="{ backgroundColor: accentColor }"></span>
+          </div>
+        </div>
+        <p class="text-neutral-300 text-sm mt-1 force-ltr" dir="ltr">{{ description }}</p>
+      </div>
+
+      <!-- Play/Pause Button on Bottom Right -->
+      <div 
+        v-if="isSelected"
+        class="absolute bottom-6 right-6 z-30 transition-all duration-300 animate-fade-in"
       >
-        <Icon :name="isPlayingThisArtist ? 'ic:round-pause' : 'ic:round-play-arrow'" class="w-6 h-6" />
-      </button>
+        <button 
+          @click.stop="onPlayClick"
+          class="w-12 h-12 rounded-full flex items-center justify-center text-white transition-all duration-300 shadow-lg hover:scale-110 active:scale-95 cursor-pointer"
+          :style="{ backgroundColor: accentColor }"
+        >
+          <Icon :name="isPlayingThisArtist ? 'ic:round-pause' : 'ic:round-play-arrow'" class="w-6 h-6" />
+        </button>
+      </div>
     </div>
   </div>
 </template>
@@ -49,6 +78,13 @@ const { accentColor, playlist, selectSong, togglePlay, currentSong, isPlaying, c
 
 const isPlayingThisArtist = computed(() => {
   if (!isPlaying.value) return false
+  if (!currentSong.value?.artist) return false
+  const clean = (s: string) => s.toLowerCase().replace(/[\s-_]/g, '')
+  return clean(currentSong.value.artist) === clean(props.name)
+})
+
+const isArtistCurrentButPaused = computed(() => {
+  if (isPlaying.value) return false
   if (!currentSong.value?.artist) return false
   const clean = (s: string) => s.toLowerCase().replace(/[\s-_]/g, '')
   return clean(currentSong.value.artist) === clean(props.name)
@@ -133,5 +169,77 @@ const onPlayClick = async () => {
     opacity: 1;
     transform: scale(1) translateY(0);
   }
+}
+
+/* Breathe Glow */
+@keyframes breathe-glow {
+  0%, 100% {
+    box-shadow: 0 0 25px -5px var(--glow-color, rgba(147, 51, 234, 0.4));
+  }
+  50% {
+    box-shadow: 0 0 45px 5px var(--glow-color, rgba(147, 51, 234, 0.7));
+  }
+}
+
+.animate-breathe-glow {
+  animation: breathe-glow 3s ease-in-out infinite;
+}
+
+/* Expanding Waves */
+@keyframes ping-slow {
+  0% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1.08);
+    opacity: 0;
+  }
+}
+
+@keyframes ping-slower {
+  0% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+.animate-ping-slow {
+  animation: ping-slow 2.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-ping-slower {
+  animation: ping-slower 3.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Audio Visualizer */
+@keyframes bounce-bar-1 {
+  0%, 100% { height: 6px; }
+  50% { height: 20px; }
+}
+@keyframes bounce-bar-2 {
+  0%, 100% { height: 10px; }
+  50% { height: 24px; }
+}
+@keyframes bounce-bar-3 {
+  0%, 100% { height: 16px; }
+  50% { height: 8px; }
+}
+@keyframes bounce-bar-4 {
+  0%, 100% { height: 8px; }
+  50% { height: 18px; }
+}
+
+.animate-bar-1 { animation: bounce-bar-1 1s ease-in-out infinite; }
+.animate-bar-2 { animation: bounce-bar-2 1.2s ease-in-out infinite; }
+.animate-bar-3 { animation: bounce-bar-3 0.9s ease-in-out infinite; }
+.animate-bar-4 { animation: bounce-bar-4 1.1s ease-in-out infinite; }
+
+.paused-bar {
+  animation-play-state: paused !important;
 }
 </style>
