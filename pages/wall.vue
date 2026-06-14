@@ -79,7 +79,12 @@
             <div
                 v-for="post in posts"
                 :key="post.id"
-                class="post-card bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-neutral-200 dark:border-neutral-800 rounded-3xl p-6 hover:scale-[1.01] hover:border-rose-500/50 dark:hover:border-rose-400/50 transition-all duration-300 flex flex-col justify-between"
+                @click="selectPost(post.id)"
+                :class="[
+                  'post-card bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xl border rounded-3xl p-6 hover:scale-[1.01] transition-all duration-300 flex flex-col justify-between cursor-pointer',
+                  selectedPostId === post.id ? 'border-2' : 'border-neutral-200 dark:border-neutral-800 hover:border-rose-500/50 dark:hover:border-rose-400/50'
+                ]"
+                :style="selectedPostId === post.id ? { borderColor: accentColor } : {}"
             >
               <div>
                 <div class="flex items-center gap-3.5 mb-4">
@@ -123,6 +128,17 @@ import { ref } from 'vue';
 import ScrambleText from '~/components/ScrambleText.vue';
 import { Style, Avatar } from '@dicebear/core';
 import glyphsDefinition from '@dicebear/styles/glyphs.json';
+
+const { accentColor } = useAudio()
+const selectedPostId = ref<number | null>(null)
+
+const selectPost = (id: number) => {
+  if (selectedPostId.value === id) {
+    selectedPostId.value = null
+  } else {
+    selectedPostId.value = id
+  }
+}
 
 const glyphsStyle = new Style(glyphsDefinition as any);
 

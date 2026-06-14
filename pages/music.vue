@@ -1,5 +1,16 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import artists from '../assets/artists-data.json'
+
+const selectedArtist = ref<string | null>(null)
+
+const selectArtist = (name: string) => {
+  if (selectedArtist.value === name) {
+    selectedArtist.value = null // toggle deselect if clicked again
+  } else {
+    selectedArtist.value = name
+  }
+}
 </script>
 
 <template>
@@ -15,6 +26,8 @@ import artists from '../assets/artists-data.json'
             :name="artist.name"
             :image="artist.image"
             :description="artist.description"
+            :isSelected="selectedArtist === artist.name"
+            @click="selectArtist(artist.name)"
         />
       </div>
 

@@ -3,5 +3,15 @@
     "name": "Post Malone",
     "image": "/images/artists/posty.jpg",
     "description": "Echoes of the modern soul."
+  },
+  {
+    "name": "Mac Miller",
+    "image": "/images/artists/mac.jpg",
+    "description": "Swimming in the circles of sound."
+  },
+  {
+    "name": "Radiohead",
+    "image": "/images/artists/radio.jpg",
+    "description": "Experimental echoes of the mind."
   }
 ]
