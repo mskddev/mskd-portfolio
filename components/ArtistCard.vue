@@ -14,9 +14,9 @@
     <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 transition-opacity group-hover:opacity-90"></div>
 
     <!-- Info -->
-    <div class="absolute bottom-6 left-6 z-20 pr-16">
-      <h3 class="text-white font-bold text-2xl">{{ name }}</h3>
-      <p class="text-neutral-300 text-sm mt-1">{{ description }}</p>
+    <div class="absolute bottom-6 left-6 z-20 pr-16 force-ltr" dir="ltr">
+      <h3 class="text-white font-bold text-2xl force-ltr" dir="ltr">{{ name }}</h3>
+      <p class="text-neutral-300 text-sm mt-1 force-ltr" dir="ltr">{{ description }}</p>
     </div>
 
     <!-- Play/Pause Button on Bottom Right -->
