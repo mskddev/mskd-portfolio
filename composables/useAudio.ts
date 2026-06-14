@@ -25,12 +25,8 @@ export const useAudio = () => {
   }
 
   const nextSong = () => {
-    if (playlist.value.length > 1) {
-      let newIndex
-      do {
-        newIndex = Math.floor(Math.random() * playlist.value.length)
-      } while (newIndex === currentIndex.value)
-      currentIndex.value = newIndex
+    if (playlist.value.length > 0) {
+      currentIndex.value = (currentIndex.value + 1) % playlist.value.length
     }
   }
 

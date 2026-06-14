@@ -174,10 +174,10 @@ const onPlayClick = async () => {
 /* Breathe Glow */
 @keyframes breathe-glow {
   0%, 100% {
-    box-shadow: 0 0 25px -5px var(--glow-color, rgba(147, 51, 234, 0.4));
+    box-shadow: 0 0 25px -5px color-mix(in srgb, var(--glow-color) 25%, transparent);
   }
   50% {
-    box-shadow: 0 0 45px 5px var(--glow-color, rgba(147, 51, 234, 0.7));
+    box-shadow: 0 0 45px 5px color-mix(in srgb, var(--glow-color) 45%, transparent);
   }
 }
 

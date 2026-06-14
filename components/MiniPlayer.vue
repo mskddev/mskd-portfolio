@@ -124,7 +124,7 @@ const loadPlaylist = async () => {
     const response = await fetch('/music/playlist.json', { cache: 'no-store' })
     const files = await response.json()
     const fileArray = Array.isArray(files) ? files : []
-    playlist.value = fileArray
+    const mapped = fileArray
       .map((entry) => {
         if (typeof entry === 'string') {
           return {
@@ -146,10 +146,14 @@ const loadPlaylist = async () => {
       })
       .filter(Boolean)
     
-    // Pick a random song to start
-    if (playlist.value.length > 0) {
-      currentIndex.value = Math.floor(Math.random() * playlist.value.length)
+    // Shuffle the queue once on load (Fisher-Yates)
+    for (let i = mapped.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [mapped[i], mapped[j]] = [mapped[j], mapped[i]];
     }
+    
+    playlist.value = mapped
+    currentIndex.value = 0
   } catch (err) {
     console.error('Failed to load playlist:', err)
     playlist.value = []
