@@ -8,6 +8,11 @@ export default defineNuxtConfig({
     '@nuxt/icon',
     '@nuxtjs/i18n'
   ],
+  icon: {
+    serverBundle: {
+      collections: ['logos', 'mdi', 'skill-icons', 'svg-spinners', 'ph', 'ic']
+    }
+  },
   i18n: {
     locales: [
       { code: 'en', name: 'English', dir: 'ltr', file: 'en.json' },
