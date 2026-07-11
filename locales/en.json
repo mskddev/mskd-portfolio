@@ -2,8 +2,7 @@
   "nav": {
     "home": "Home",
     "contact": "Contact",
-    "music": "Music",
-    "wall": "Wall"
+    "music": "Music"
   },
   "index": {
     "greeting": "Hi, I'm a",
@@ -38,20 +37,5 @@
     "github": "Version control and CI/CD automation workflows.",
     "postman": "API testing, debugging, and development.",
     "php": "Server-side scripting for dynamic web content."
-  },
-  "wall": {
-    "title": "Wall",
-    "description": "Leave a message on the wall.",
-    "form": {
-      "namePlaceholder": "Your Name",
-      "messagePlaceholder": "Type your message...",
-      "submit": "Post Message",
-      "submitting": "Posting..."
-    },
-    "validation": {
-      "nameRequired": "Name is required.",
-      "messageRequired": "Message is required."
-    },
-    "emptyState": "No messages yet. Be the first to write on the wall!"
   }
 }
